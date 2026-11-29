@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DMZS Diamond Store - Promoter & BA Registration Hub</title>
+    <title>DMZS Diamond Store - Promoter & BA Hub</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -69,7 +69,6 @@
             overflow-x: hidden;
         }
 
-        /* Canvas Falling Money & Diamond Animation */
         #fallingCanvas {
             position: fixed;
             top: 0;
@@ -80,7 +79,6 @@
             z-index: 1;
         }
 
-        /* Luxury Neon Glow Styles */
         .text-glow-gradient {
             background: linear-gradient(135deg, #FF6B00 0%, #FFD700 25%, #00FF87 50%, #00F0FF 75%, #FF007F 100%);
             -webkit-background-clip: text;
@@ -124,6 +122,35 @@
             z-index: 0;
         }
 
+        /* Admin / dashboard surfaces: calmer than the marketing cards above, so the
+           dashboard reads as software, not another promotional panel. */
+        .panel {
+            background: #0c1120;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .stat-tile {
+            background: #0c1120;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 14px;
+        }
+
+        .row-item {
+            background: rgba(255, 255, 255, 0.025);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            transition: border-color 0.2s ease, background 0.2s ease;
+        }
+        .row-item:hover {
+            border-color: rgba(0, 240, 255, 0.35);
+            background: rgba(255, 255, 255, 0.045);
+        }
+
+        .tabnum { font-variant-numeric: tabular-nums; }
+
+        .skeleton-pulse { animation: skeletonPulse 1.4s ease-in-out infinite; }
+        @keyframes skeletonPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
+
         /* Custom Scrollbars */
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: #05070f; }
@@ -131,14 +158,21 @@
             background: linear-gradient(to bottom, #FF6B00, #FF007F, #00F0FF);
             border-radius: 4px;
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen relative flex flex-col justify-between selection:bg-neonPink selection:text-white">
 
-    <!-- CANVAS ANIMATION (DOLLAR & DIAMONDS) -->
     <canvas id="fallingCanvas"></canvas>
 
-    <!-- Ambient Glowing Background Circles -->
     <div class="glow-orb w-96 h-96 bg-neonPink top-0 -left-20 animate-pulse"></div>
     <div class="glow-orb w-96 h-96 bg-neonBlue top-[35%] -right-20 animate-pulse" style="animation-delay: 1s;"></div>
     <div class="glow-orb w-80 h-80 bg-neonOrange bottom-[20%] left-[25%] animate-pulse" style="animation-delay: 2s;"></div>
@@ -149,7 +183,6 @@
 
         <!-- HEADER BAR -->
         <header class="w-full px-5 py-4 flex items-center justify-between border-b border-slate-800/80 sticky top-0 bg-[#070b16]/95 backdrop-blur-md z-40">
-            <!-- LOGO BRANDING -->
             <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
                 <div class="relative group">
                     <div id="headerLogoContainer" class="w-12 h-12 rounded-xl bg-gradient-to-tr from-neonOrange via-neonPink to-neonBlue p-[2px] shadow-[0_0_15px_rgba(0,240,255,0.4)]">
@@ -176,7 +209,6 @@
                 </div>
             </div>
 
-            <!-- Header Menu / Admin Button -->
             <div class="flex items-center gap-2">
                 <button onclick="openAdminModal()" title="Admin Panel" class="px-3 py-2 rounded-xl bg-slate-800/80 hover:bg-neonOrange/20 border border-slate-700/80 hover:border-neonOrange text-xs font-bold text-slate-300 hover:text-neonOrange transition flex items-center gap-1.5 shadow-[0_0_10px_rgba(255,107,0,0.2)]">
                     <i class="fa-solid fa-user-shield text-neonOrange"></i>
@@ -193,7 +225,26 @@
                 <div class="absolute -right-12 -bottom-12 w-40 h-40 bg-neonPink/25 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -left-12 -top-12 w-40 h-40 bg-neonBlue/25 rounded-full blur-3xl pointer-events-none"></div>
 
-                <div class="relative z-10 flex flex-col items-start">
+                <!-- Signature emblem: a layered diamond mark, the one deliberate graphic moment on the page -->
+                <div class="absolute -top-3 -right-3 w-28 h-28 sm:w-32 sm:h-32 opacity-95 animate-float pointer-events-none" style="filter: drop-shadow(0 0 22px rgba(0,240,255,0.45));">
+                    <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="gemGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#00F0FF"/>
+                                <stop offset="50%" stop-color="#FF007F"/>
+                                <stop offset="100%" stop-color="#FFD700"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="60,8 100,40 84,112 36,112 20,40" fill="url(#gemGrad)" opacity="0.92"/>
+                        <polygon points="60,8 100,40 60,52 20,40" fill="#ffffff" opacity="0.2"/>
+                        <polygon points="20,40 60,52 36,112" fill="#000000" opacity="0.12"/>
+                        <polygon points="100,40 60,52 84,112" fill="#000000" opacity="0.22"/>
+                        <line x1="60" y1="8" x2="60" y2="52" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5"/>
+                        <line x1="20" y1="40" x2="100" y2="40" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 flex flex-col items-start max-w-[80%]">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-neonPink/20 via-neonOrange/20 to-neonGreen/20 text-neonGreen border border-neonGreen/40 mb-3 shadow-[0_0_15px_rgba(0,255,135,0.3)]">
                         <i class="fa-solid fa-sparkles text-eggYolk animate-sparkle"></i>
                         <span>JOIN THE DMZS TEAM</span>
@@ -204,7 +255,7 @@
                     </h1>
 
                     <p id="heroDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-                        ចូលរួមជាមួយក្រុមការងារ DMZS ក្នុងតួនាទីជា Promoter ឬ Brand Ambassador (BA) ដើម្បីបង្ហាញសមត្ថភាព ផ្សព្វផ្សាយសេវាកម្មរបស់យើង និងរីកចម្រើនជាមួយក្រុមការងារ។
+                        ចូលរួមជាមួយក្រុម DMZS ក្នុងតួនាទី Promoter ឬ Brand Ambassador (BA) ផ្សព្វផ្សាយសេវាកម្មរបស់យើង បង្ហាញសមត្ថភាពខ្លួនឯង និងរីកចម្រើនទៅជាមួយគ្នា។
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 w-full">
@@ -227,7 +278,6 @@
                     <p class="text-xs text-slate-400">សូមជ្រើសរើសតួនាទីដែលស័ក្តិសមជាមួយអ្នក</p>
                 </div>
 
-                <!-- CARD 1: WEBSITE PROMOTER -->
                 <div class="neon-card neon-card-blue rounded-2xl p-5 relative overflow-hidden border border-neonBlue/30">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 rounded-2xl bg-neonBlue/15 border border-neonBlue/50 flex items-center justify-center text-neonBlue text-xl shadow-[0_0_15px_rgba(0,240,255,0.4)]">
@@ -264,7 +314,6 @@
                     </button>
                 </div>
 
-                <!-- CARD 2: BRAND AMBASSADOR (BA) -->
                 <div class="neon-card neon-card-pink rounded-2xl p-5 relative overflow-hidden border border-neonPink/30">
                     <div class="flex items-center gap-3 mb-4">
                         <div class="w-12 h-12 rounded-2xl bg-neonPink/15 border border-neonPink/50 flex items-center justify-center text-neonPink text-xl shadow-[0_0_15px_rgba(255,0,127,0.4)]">
@@ -312,107 +361,110 @@
                     <p class="text-xs text-slate-300 mt-1">សូមបំពេញព័ត៌មានខាងក្រោមឱ្យបានត្រឹមត្រូវ ដើម្បីដាក់ពាក្យចូលរួមជាមួយយើង។</p>
                 </div>
 
-                <form id="publicRegisterForm" onsubmit="handleRegistrationSubmit(event)" class="space-y-4">
+                <form id="publicRegisterForm" onsubmit="handleRegistrationSubmit(event)" class="space-y-5">
 
-                    <!-- Field 1: Account Name -->
-                    <div>
-                        <label class="block text-xs font-bold text-slate-200 mb-1.5">
-                            ឈ្មោះគណនី TikTok ឬ Facebook Page <span class="text-neonPink">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <i class="fa-solid fa-user-tag text-xs"></i>
-                            </span>
-                            <input type="text" id="regAccountName" required placeholder="បញ្ជូលឈ្មោះគណនីរបស់អ្នក..." 
-                                   class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition">
-                        </div>
-                    </div>
+                    <div class="space-y-4">
+                        <p class="text-[11px] font-bold text-slate-400">ព័ត៌មានគណនី</p>
 
-                    <!-- Field 2: Social Media Link -->
-                    <div>
-                        <label class="block text-xs font-bold text-slate-200 mb-1.5">
-                            Link គណនី TikTok ឬ Facebook Page <span class="text-neonPink">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <i class="fa-solid fa-link text-xs"></i>
-                            </span>
-                            <input type="url" id="regAccountLink" required placeholder="https://www.tiktok.com/@username" 
-                                   class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition">
-                        </div>
-                    </div>
-
-                    <!-- Field 3: Nickname -->
-                    <div>
-                        <label class="block text-xs font-bold text-slate-200 mb-1.5">
-                            Username ដាក់ឈ្មោះអ្នក <span class="text-neonPink">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <i class="fa-solid fa-signature text-xs"></i>
-                            </span>
-                            <input type="text" id="regNickname" required placeholder="បញ្ចូលឈ្មោះហើយចាំទុកដើម្បីយកទៅដាក់ក្នុង Mini app ..." 
-                                   class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
-                        </div>
-                    </div>
-
-                    <!-- Field 4: Promotional Video Link -->
-                    <div>
-                        <label class="block text-xs font-bold text-slate-200 mb-1.5">
-                            Link វីដេអូដែលអ្នកបាន Post ផ្សព្វផ្សាយអំពី DMZS <span class="text-neonPink">*</span>
-                        </label>
-                        <div class="relative">
-                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                <i class="fa-solid fa-video text-xs"></i>
-                            </span>
-                            <input type="url" id="regVideoLink" required placeholder="បញ្ចូល Link វីដេអូដែលអ្នកបានបង្ហោះ..." 
-                                   class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonPink focus:ring-1 focus:ring-neonPink transition">
-                        </div>
-                    </div>
-
-                    <!-- Field 5: Application Position (Radio Cards) -->
-                    <div>
-                        <label class="block text-xs font-bold text-slate-200 mb-2">
-                            តើអ្នកចង់ចូលរួមក្នុងតួនាទីណា? <span class="text-neonPink">*</span>
-                        </label>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                            <label class="cursor-pointer">
-                                <input type="radio" name="regPosition" value="Website Promoter" checked class="peer sr-only">
-                                <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonBlue peer-checked:bg-neonBlue/10 peer-checked:text-neonBlue transition">
-                                    <span class="block text-xs font-bold">Promoter</span>
-                                </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5">
+                                ឈ្មោះគណនី TikTok ឬ Facebook Page <span class="text-neonPink">*</span>
                             </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="regPosition" value="Brand Ambassador" class="peer sr-only">
-                                <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonPink peer-checked:bg-neonPink/10 peer-checked:text-neonPink transition">
-                                    <span class="block text-xs font-bold">Brand Ambassador (BA)</span>
-                                </div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-user-tag text-xs"></i>
+                                </span>
+                                <input type="text" id="regAccountName" required placeholder="បញ្ជូលឈ្មោះគណនីរបស់អ្នក..."
+                                       class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5">
+                                Link គណនី TikTok ឬ Facebook Page <span class="text-neonPink">*</span>
                             </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="regPosition" value="Both Promoter & BA" class="peer sr-only">
-                                <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonGreen peer-checked:bg-neonGreen/10 peer-checked:text-neonGreen transition">
-                                    <span class="block text-xs font-bold">Promoter & BA</span>
-                                </div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-link text-xs"></i>
+                                </span>
+                                <input type="url" id="regAccountLink" required placeholder="https://www.tiktok.com/@username"
+                                       class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonBlue focus:ring-1 focus:ring-neonBlue transition">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5">
+                                Username ដាក់ឈ្មោះអ្នក <span class="text-neonPink">*</span>
                             </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-signature text-xs"></i>
+                                </span>
+                                <input type="text" id="regNickname" required placeholder="បញ្ចូលឈ្មោះហើយចាំទុកដើម្បីយកទៅដាក់ក្នុង Mini app ..."
+                                       class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonGreen focus:ring-1 focus:ring-neonGreen transition">
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Field 6: Motivation and Commitment -->
-                    <div>
-                        <div class="flex items-center justify-between mb-1.5">
-                            <label class="block text-xs font-bold text-slate-200">
-                                មូលហេតុ  <span class="text-neonPink">*</span>
+                    <div class="h-px bg-slate-800"></div>
+
+                    <div class="space-y-4">
+                        <p class="text-[11px] font-bold text-slate-400">ព័ត៌មានពាក្យស្នើសុំ</p>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-1.5">
+                                Link វីដេអូដែលអ្នកបាន Post ផ្សព្វផ្សាយអំពី DMZS <span class="text-neonPink">*</span>
                             </label>
-                            <span id="charCounter" class="text-[11px] text-slate-400 font-mono">0 / 50 最小</span>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-video text-xs"></i>
+                                </span>
+                                <input type="url" id="regVideoLink" required placeholder="បញ្ចូល Link វីដេអូដែលអ្នកបានបង្ហោះ..."
+                                       class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-10 pr-3.5 py-3 text-xs text-white focus:outline-none focus:border-neonPink focus:ring-1 focus:ring-neonPink transition">
+                            </div>
                         </div>
-                        <textarea id="regMotivation" required rows="4" oninput="updateCharCounter()" placeholder="សូមប្រាប់យើងអំពីមូលហេតុដែលអ្នកចង់ធ្វើជា Promoter ឬ  BA របស់ DMZS។ហើយតើសព្វថ្ងៃអ្នកកំពុងសិក្សាឬក៏បានបញ្ចប់ការសិក្សា?តើផលលំបាកនៃការប្រលោកក្នុងវិស័យContent Creatorរបស់អ្នកមានប៉ុន្មានចំណុច?អ្វីខ្លះ?ក្រៅពីជំនាញកាត់តវីដេអូgameតើអ្នកមានជំនាញអ្វីខ្លះទៀត..." 
-                                  class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-eggYolk focus:ring-1 focus:ring-eggYolk transition"></textarea>
-                        <p id="motivationErr" class="text-[11px] text-neonPink mt-1 hidden font-bold">
-                            * សូមសរសេរយ៉ាងហោចណាស់ 50 តួអក្សរ។
-                        </p>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-200 mb-2">
+                                តើអ្នកចង់ចូលរួមក្នុងតួនាទីណា? <span class="text-neonPink">*</span>
+                            </label>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="regPosition" value="Website Promoter" checked class="peer sr-only">
+                                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonBlue peer-checked:bg-neonBlue/10 peer-checked:text-neonBlue transition">
+                                        <span class="block text-xs font-bold">Promoter</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="regPosition" value="Brand Ambassador" class="peer sr-only">
+                                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonPink peer-checked:bg-neonPink/10 peer-checked:text-neonPink transition">
+                                        <span class="block text-xs font-bold">Brand Ambassador (BA)</span>
+                                    </div>
+                                </label>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="regPosition" value="Both Promoter & BA" class="peer sr-only">
+                                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonGreen peer-checked:bg-neonGreen/10 peer-checked:text-neonGreen transition">
+                                        <span class="block text-xs font-bold">Promoter & BA</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label class="block text-xs font-bold text-slate-200">
+                                    មូលហេតុ <span class="text-neonPink">*</span>
+                                </label>
+                                <span id="charCounter" class="text-[11px] text-slate-400 tabnum">0 / 50 តួអក្សរ</span>
+                            </div>
+                            <textarea id="regMotivation" required rows="4" oninput="updateCharCounter()" placeholder="សូមប្រាប់យើងអំពីមូលហេតុដែលអ្នកចង់ធ្វើជា Promoter ឬ BA របស់ DMZS។ហើយតើសព្វថ្ងៃអ្នកកំពុងសិក្សាឬក៏បានបញ្ចប់ការសិក្សា?តើផលលំបាកនៃការប្រលោកក្នុងវិស័យContent Creatorរបស់អ្នកមានប៉ុន្មានចំណុច?អ្វីខ្លះ?ក្រៅពីជំនាញកាត់តវីដេអូgameតើអ្នកមានជំនាញអ្វីខ្លះទៀត..."
+                                      class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-eggYolk focus:ring-1 focus:ring-eggYolk transition"></textarea>
+                            <p id="motivationErr" class="text-[11px] text-neonPink mt-1 hidden font-bold">
+                                * សូមសរសេរយ៉ាងហោចណាស់ 50 តួអក្សរ។
+                            </p>
+                        </div>
                     </div>
 
-                    <!-- Terms Agreement -->
                     <div class="flex items-start gap-2 pt-1">
                         <input type="checkbox" id="regPrivacyConsent" required class="mt-1 rounded bg-slate-900 border-slate-700 text-neonBlue focus:ring-neonBlue">
                         <label for="regPrivacyConsent" class="text-[11px] text-slate-300 leading-relaxed">
@@ -420,7 +472,6 @@
                         </label>
                     </div>
 
-                    <!-- Submit Button -->
                     <button type="submit" id="submitBtn" class="w-full py-3.5 rounded-2xl font-black text-xs uppercase tracking-wider text-slate-950 bg-gradient-to-r from-neonGreen via-neonBlue to-neonPink hover:opacity-95 transition shadow-[0_0_25px_rgba(0,255,135,0.4)] flex items-center justify-center gap-2 mt-2">
                         <i class="fa-solid fa-paper-plane text-sm"></i>
                         <span>ដាក់ពាក្យចុះឈ្មោះ (SUBMIT APPLICATION)</span>
@@ -430,12 +481,12 @@
 
             <!-- CONTACT & SOCIAL LINKS -->
             <div class="grid grid-cols-2 gap-3 mt-2">
-                <a id="telegramLinkBtn" href="https://t.me/zicksiik" target="_blank" rel="noopener noreferrer" 
+                <a id="telegramLinkBtn" href="https://t.me/zicksiik" target="_blank" rel="noopener noreferrer"
                    class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 border border-neonBlue/40 text-neonBlue text-xs font-bold hover:bg-neonBlue/10 transition shadow-[0_0_15px_rgba(0,240,255,0.2)]">
                     <i class="fa-brands fa-telegram text-xl text-neonBlue"></i>
                     <span>Telegram Channel</span>
                 </a>
-                <a id="facebookLinkBtn" href="https://www.facebook.com/share/19ehaSKpKL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" 
+                <a id="facebookLinkBtn" href="https://www.facebook.com/share/19ehaSKpKL/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"
                    class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-slate-900 border border-neonPink/40 text-neonPink text-xs font-bold hover:bg-neonPink/10 transition shadow-[0_0_15px_rgba(255,0,127,0.2)]">
                     <i class="fa-brands fa-facebook text-xl text-neonPink"></i>
                     <span>Facebook Page</span>
@@ -445,7 +496,7 @@
             <!-- FOOTER -->
             <footer class="text-center py-6 border-t border-slate-800/80 mt-4 text-xs text-slate-500">
                 <p>© 2026 DMZS Diamond ZS. All Rights Reserved.</p>
-                <p>រក្សាសិទ្ធគ្រប់យ៉ាងដោយ Zick Siik<p/>
+                <p>រក្សាសិទ្ធគ្រប់យ៉ាងដោយ Zick Siik</p>
                 <p class="text-[10px] text-slate-600 mt-1">Official Promoter & Brand Ambassador Registration Platform</p>
             </footer>
 
@@ -470,8 +521,7 @@
 
     <!-- MODAL: ADMIN PANEL & LOGIN -->
     <div id="adminModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
-        <div class="neon-card w-full max-w-2xl rounded-3xl p-6 border border-slate-700/80 relative max-h-[90vh] flex flex-col">
-            <!-- Close Button -->
+        <div class="panel w-full max-w-2xl rounded-3xl p-6 relative max-h-[90vh] flex flex-col">
             <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center border border-slate-700 z-10">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -488,8 +538,8 @@
 
                 <form onsubmit="handleAdminLogin(event)" class="space-y-4 max-w-sm mx-auto">
                     <div>
-                        <label class="block text-xs font-bold text-slate-300 mb-1.5">ចូលបានតែក្រុមការងារDMZS និង Owner DMZS ប៉ុណ្ណោះ ! (Admin Password)</label>
-                        <input type="password" id="adminPasswordInput" required placeholder="Enter password..." 
+                        <label class="block text-xs font-bold text-slate-300 mb-1.5">ចូលបានតែក្រុមការងារ DMZS និង Owner DMZS ប៉ុណ្ណោះ ! (Admin Password)</label>
+                        <input type="password" id="adminPasswordInput" required placeholder="Enter password..."
                                class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-xs text-white focus:outline-none focus:border-neonOrange transition">
                     </div>
 
@@ -505,17 +555,16 @@
 
             <!-- DASHBOARD VIEW -->
             <div id="adminDashboardView" class="hidden flex-col h-full overflow-hidden">
-                <!-- Nav / Header -->
                 <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 mb-4 gap-2">
                     <div>
                         <h3 class="font-extrabold text-base text-neonGreen flex items-center gap-2">
                             <i class="fa-solid fa-gauge-high"></i> ADMIN DASHBOARD
                         </h3>
-                        <p class="text-[11px] text-slate-400">គ្រប់គ្រងពាក្យស្នើសុំ និងការកំណត់ Website</p>
+                        <p class="text-[11px] text-slate-400">គ្រប់គ្រងពាក្យស្នើសុំ បុគ្គលិក និងការកំណត់ Website</p>
                     </div>
 
                     <div class="flex items-center gap-2">
-                        <button onclick="exportApplicationsCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-600/50 text-emerald-400 text-xs font-bold hover:bg-emerald-900 transition flex items-center gap-1">
+                        <button onclick="exportCurrentTabCSV()" class="px-3 py-1.5 rounded-lg bg-emerald-950 border border-emerald-600/50 text-emerald-400 text-xs font-bold hover:bg-emerald-900 transition flex items-center gap-1">
                             <i class="fa-solid fa-file-csv"></i> Export CSV
                         </button>
                         <button onclick="adminLogout()" class="px-3 py-1.5 rounded-lg bg-slate-800 text-xs font-bold text-slate-300 hover:text-neonPink border border-slate-700">
@@ -524,23 +573,45 @@
                     </div>
                 </div>
 
+                <!-- STAT STRIP -->
+                <div class="grid grid-cols-4 gap-2 mb-4">
+                    <div class="stat-tile p-2.5 text-center">
+                        <p class="text-base font-black text-white tabnum" id="statApps">0</p>
+                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">ពាក្យស្នើសុំ</p>
+                    </div>
+                    <div class="stat-tile p-2.5 text-center">
+                        <p class="text-base font-black text-neonOrange tabnum" id="statPending">0</p>
+                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">កំពុងរង់ចាំ</p>
+                    </div>
+                    <div class="stat-tile p-2.5 text-center">
+                        <p class="text-base font-black text-neonBlue tabnum" id="statStaff">0</p>
+                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">បុគ្គលិក</p>
+                    </div>
+                    <div class="stat-tile p-2.5 text-center">
+                        <p class="text-sm font-black text-neonGreen tabnum" id="statPayroll">$0</p>
+                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">ប្រាក់ខែ/ខែ</p>
+                    </div>
+                </div>
+
                 <!-- Admin Tabs -->
-                <div class="flex border-b border-slate-800 mb-4 gap-4 text-xs font-bold">
-                    <button onclick="switchAdminTab('apps')" id="tabAppsBtn" class="pb-2 border-b-2 border-neonBlue text-neonBlue">
+                <div class="flex border-b border-slate-800 mb-4 gap-4 text-xs font-bold overflow-x-auto">
+                    <button onclick="switchAdminTab('apps')" id="tabAppsBtn" class="pb-2 border-b-2 border-neonBlue text-neonBlue whitespace-nowrap">
                         <i class="fa-solid fa-users mr-1"></i> ពាក្យស្នើសុំ (<span id="appCountBadge">0</span>)
                     </button>
-                    <button onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="pb-2 border-b-2 border-transparent text-slate-400 hover:text-white">
-                        <i class="fa-solid fa-gear mr-1"></i> ការកំណត់ Branding & Logo
+                    <button onclick="switchAdminTab('staff')" id="tabStaffBtn" class="pb-2 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-sack-dollar mr-1"></i> បុគ្គលិក & ប្រាក់ខែ (<span id="staffCountBadge">0</span>)
+                    </button>
+                    <button onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="pb-2 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-gear mr-1"></i> ការកំណត់
                     </button>
                 </div>
 
                 <!-- TAB 1: APPLICATIONS LIST -->
                 <div id="adminTabApps" class="flex-grow flex flex-col overflow-hidden">
-                    <!-- Filters -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-                        <input type="text" id="adminSearchInput" oninput="renderAdminApplications()" placeholder="ស្វែងរកតាម Nickname ឬ ឈ្មោះ..." 
+                        <input type="text" id="adminSearchInput" oninput="renderAdminApplications()" placeholder="ស្វែងរកតាម Nickname ឬ ឈ្មោះ..."
                                class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
-                        
+
                         <select id="adminStatusFilter" onchange="renderAdminApplications()" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
                             <option value="ALL">គ្រប់ ស្ថានភាព (All Status)</option>
                             <option value="Pending">Pending</option>
@@ -550,18 +621,29 @@
                         </select>
                     </div>
 
-                    <!-- Applications List Container -->
-                    <div id="applicationsContainer" class="flex-grow overflow-y-auto space-y-3 pr-1">
-                    </div>
+                    <div id="applicationsContainer" class="flex-grow overflow-y-auto space-y-2 pr-1"></div>
                 </div>
 
-                <!-- TAB 2: WEBSITE LOGO & BRANDING SETTINGS -->
+                <!-- TAB 2: STAFF & SALARY (NEW) -->
+                <div id="adminTabStaff" class="hidden flex-grow flex-col overflow-hidden">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+                        <input type="text" id="staffSearchInput" oninput="renderAdminStaff()" placeholder="ស្វែងរកតាមឈ្មោះបុគ្គលិក..."
+                               class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                        <button onclick="openProfileModal('staff', null)" class="bg-neonBlue/15 border border-neonBlue/50 text-neonBlue rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-neonBlue/25 transition flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> បុគ្គលិកថ្មី
+                        </button>
+                    </div>
+
+                    <div id="staffContainer" class="flex-grow overflow-y-auto space-y-2 pr-1"></div>
+                </div>
+
+                <!-- TAB 3: WEBSITE LOGO & BRANDING SETTINGS -->
                 <div id="adminTabSettings" class="hidden flex-grow overflow-y-auto space-y-4 pr-1">
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <div class="panel p-4 rounded-xl">
                         <h4 class="text-xs font-bold text-neonBlue mb-3">
                             <i class="fa-solid fa-image mr-1"></i> ផ្លាស់ប្តូរ Logo Website (Logo Management)
                         </h4>
-                        
+
                         <div class="flex items-center gap-4 mb-3">
                             <div class="w-16 h-16 rounded-xl bg-slate-950 border border-slate-700 flex items-center justify-center overflow-hidden p-1">
                                 <img id="adminLogoPreview" src="" alt="Logo" class="max-w-full max-h-full object-contain hidden">
@@ -578,11 +660,11 @@
                         </button>
                     </div>
 
-                    <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <div class="panel p-4 rounded-xl">
                         <h4 class="text-xs font-bold text-neonGreen mb-3">
                             <i class="fa-solid fa-sliders mr-1"></i> កែប្រែព័ត៌មាន Hero & Contact Links
                         </h4>
-                        
+
                         <div class="space-y-3">
                             <div>
                                 <label class="block text-[11px] font-bold text-slate-300 mb-1">Telegram Link</label>
@@ -603,6 +685,16 @@
         </div>
     </div>
 
+    <!-- MODAL: PROFILE (shared — applications in read-mostly mode, staff in edit mode) -->
+    <div id="profileModal" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
+        <div class="panel w-full max-w-md rounded-3xl p-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeProfileModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center border border-slate-700 z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="profileModalInner"></div>
+        </div>
+    </div>
+
     <!-- TOAST NOTIFICATION -->
     <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 ease-out bg-slate-900 border border-neonGreen text-white px-5 py-3.5 rounded-2xl shadow-[0_0_20px_rgba(0,255,135,0.4)] flex items-center gap-3 max-w-xs">
         <i class="fa-solid fa-circle-check text-neonGreen text-lg"></i>
@@ -611,7 +703,7 @@
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // INDEXEDDB DATABASE SETUP
+        // INDEXEDDB DATABASE SETUP (kept only as a source for the one-time migration below)
         const DB_NAME = 'DMZSStoreDB';
         const DB_VERSION = 1;
         let db = null;
@@ -628,15 +720,11 @@
                         database.createObjectStore('settings', { keyPath: 'key' });
                     }
                 };
-                request.onsuccess = (e) => {
-                    db = e.target.result;
-                    resolve(db);
-                };
+                request.onsuccess = (e) => { db = e.target.result; resolve(db); };
                 request.onerror = (e) => reject(e);
             });
         }
 
-        // IndexedDB Application Helpers
         async function idb_getAllApplicationsFromDB() {
             return new Promise((resolve) => {
                 if (!db) return resolve([]);
@@ -645,33 +733,6 @@
                 const req = store.getAll();
                 req.onsuccess = () => resolve(req.result || []);
                 req.onerror = () => resolve([]);
-            });
-        }
-
-        async function idb_saveApplicationToDB(appData) {
-            return new Promise((resolve) => {
-                const tx = db.transaction('applications', 'readwrite');
-                const store = tx.objectStore('applications');
-                store.put(appData);
-                tx.oncomplete = () => resolve(true);
-            });
-        }
-
-        async function idb_deleteApplicationFromDB(id) {
-            return new Promise((resolve) => {
-                const tx = db.transaction('applications', 'readwrite');
-                const store = tx.objectStore('applications');
-                store.delete(id);
-                tx.oncomplete = () => resolve(true);
-            });
-        }
-
-        async function idb_saveSettingToDB(key, value) {
-            return new Promise((resolve) => {
-                const tx = db.transaction('settings', 'readwrite');
-                const store = tx.objectStore('settings');
-                store.put({ key, value });
-                tx.oncomplete = () => resolve(true);
             });
         }
 
@@ -689,6 +750,20 @@
         // ===== SERVER-BACKED STORAGE (data persists for everyone, on every device) =====
         let ADMIN_PASSWORD = '';
         let settingsCache = null;
+        let activeAdminTab = 'apps';
+
+        function escapeHtml(str) {
+            if (str === null || str === undefined) return '';
+            return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+        }
+
+        function initials(name) {
+            if (!name) return '?';
+            const parts = String(name).trim().split(/\s+/);
+            const first = parts[0] ? parts[0][0] : '';
+            const second = parts[1] ? parts[1][0] : '';
+            return (first + second).toUpperCase() || '?';
+        }
 
         async function apiCall(method, url, body) {
             const headers = { 'Content-Type': 'application/json' };
@@ -702,14 +777,27 @@
             try { return (await apiCall('GET', '/api/applications')).items || []; }
             catch (err) { console.error(err); showToast("មិនអាចទាញទិន្ន័យពី Server បានទេ", "error"); return []; }
         }
-
         async function saveApplicationToDB(appData) {
             try { await apiCall('PUT', '/api/applications/' + encodeURIComponent(appData.id), appData); return true; }
             catch (err) { console.error(err); showToast("រក្សាទុកមិនបានទេ សូមព្យាយាមម្តងទៀត", "error"); throw err; }
         }
-
         async function deleteApplicationFromDB(id) {
             try { await apiCall('DELETE', '/api/applications/' + encodeURIComponent(id)); return true; }
+            catch (err) { console.error(err); showToast("លុបមិនបានទេ", "error"); throw err; }
+        }
+
+        // NEW: Staff & Salary — mirrors the applications API; the backend needs a matching
+        // /api/staff route (GET list / PUT upsert / DELETE), guarded the same way via x-admin-password.
+        async function getAllStaffFromDB() {
+            try { return (await apiCall('GET', '/api/staff')).items || []; }
+            catch (err) { console.error(err); showToast("មិនអាចទាញទិន្ន័យបុគ្គលិកបានទេ", "error"); return []; }
+        }
+        async function saveStaffToDB(staffData) {
+            try { await apiCall('PUT', '/api/staff/' + encodeURIComponent(staffData.id), staffData); return true; }
+            catch (err) { console.error(err); showToast("រក្សាទុកមិនបានទេ សូមព្យាយាមម្តងទៀត", "error"); throw err; }
+        }
+        async function deleteStaffFromDB(id) {
+            try { await apiCall('DELETE', '/api/staff/' + encodeURIComponent(id)); return true; }
             catch (err) { console.error(err); showToast("លុបមិនបានទេ", "error"); throw err; }
         }
 
@@ -720,7 +808,6 @@
                 return true;
             } catch (err) { console.error(err); showToast("រក្សាទុកការកំណត់មិនបានទេ", "error"); throw err; }
         }
-
         async function getSettingFromDB(key) {
             if (!settingsCache) {
                 try { settingsCache = (await apiCall('GET', '/api/settings')).settings || {}; }
@@ -736,7 +823,6 @@
             } catch (err) { console.error(err); return false; }
         }
 
-        // One-time: push any old data stored in this browser (previous IndexedDB version) up to the server
         async function migrateLocalDataToServer() {
             try {
                 if (localStorage.getItem('DMZS_migrated_v1')) return;
@@ -752,20 +838,18 @@
             } catch (err) { console.error('Migration skipped:', err); }
         }
 
-        // CANVAS ANIMATION (DOLLAR & DIAMONDS FALLING)
+        // CANVAS ANIMATION (DOLLAR & DIAMONDS FALLING) — respects reduced-motion preference
         function initFallingAnimation() {
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const canvas = document.getElementById('fallingCanvas');
             const ctx = canvas.getContext('2d');
 
-            function resizeCanvas() {
-                canvas.width = window.innerWidth;
-                canvas.height = window.innerHeight;
-            }
+            function resizeCanvas() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
 
             const items = ['💸', '💎'];
-            const itemCount = 35;
+            const itemCount = 22;
             const particles = [];
 
             for (let i = 0; i < itemCount; i++) {
@@ -773,30 +857,22 @@
                     x: Math.random() * canvas.width,
                     y: Math.random() * canvas.height,
                     text: items[Math.floor(Math.random() * items.length)],
-                    size: Math.random() * 18 + 14,
-                    speedY: Math.random() * 1.5 + 0.8,
-                    speedX: Math.random() * 0.8 - 0.4,
+                    size: Math.random() * 16 + 12,
+                    speedY: Math.random() * 1.3 + 0.7,
+                    speedX: Math.random() * 0.7 - 0.35,
                     rotation: Math.random() * Math.PI * 2,
                     rotSpeed: (Math.random() - 0.5) * 0.03,
-                    opacity: Math.random() * 0.6 + 0.4
+                    opacity: Math.random() * 0.4 + 0.25
                 });
             }
 
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
-
                 for (let p of particles) {
-                    p.y += p.speedY;
-                    p.x += p.speedX;
-                    p.rotation += p.rotSpeed;
-
-                    if (p.y > canvas.height + 30) {
-                        p.y = -30;
-                        p.x = Math.random() * canvas.width;
-                    }
+                    p.y += p.speedY; p.x += p.speedX; p.rotation += p.rotSpeed;
+                    if (p.y > canvas.height + 30) { p.y = -30; p.x = Math.random() * canvas.width; }
                     if (p.x > canvas.width + 30) p.x = -30;
                     if (p.x < -30) p.x = canvas.width + 30;
-
                     ctx.save();
                     ctx.translate(p.x, p.y);
                     ctx.rotate(p.rotation);
@@ -807,10 +883,8 @@
                     ctx.fillText(p.text, 0, 0);
                     ctx.restore();
                 }
-
                 requestAnimationFrame(animate);
             }
-
             animate();
         }
 
@@ -819,44 +893,34 @@
             const val = document.getElementById('regMotivation').value;
             const counter = document.getElementById('charCounter');
             const err = document.getElementById('motivationErr');
-
-            counter.innerText = `${val.length} / 50 最小`;
+            counter.innerText = `${val.length} / 50 តួអក្សរ`;
             if (val.length < 50) {
-                counter.classList.add('text-neonPink');
-                counter.classList.remove('text-neonGreen');
+                counter.classList.add('text-neonPink'); counter.classList.remove('text-neonGreen');
             } else {
-                counter.classList.remove('text-neonPink');
-                counter.classList.add('text-neonGreen');
+                counter.classList.remove('text-neonPink'); counter.classList.add('text-neonGreen');
                 err.classList.add('hidden');
             }
         }
 
         function selectRoleAndScroll(role) {
             const radios = document.getElementsByName('regPosition');
-            for (let r of radios) {
-                if (r.value.includes(role)) r.checked = true;
-            }
+            for (let r of radios) { if (r.value.includes(role)) r.checked = true; }
             scrollToRegister();
         }
-
         function scrollToRegister() {
             document.getElementById('registerFormSection').scrollIntoView({ behavior: 'smooth' });
         }
 
         async function handleRegistrationSubmit(e) {
             e.preventDefault();
-
             const motivationVal = document.getElementById('regMotivation').value;
             if (motivationVal.length < 50) {
                 document.getElementById('motivationErr').classList.remove('hidden');
                 return;
             }
-
             const positions = document.getElementsByName('regPosition');
             let selectedPos = 'Website Promoter';
-            for (let p of positions) {
-                if (p.checked) selectedPos = p.value;
-            }
+            for (let p of positions) { if (p.checked) selectedPos = p.value; }
 
             const newApp = {
                 id: 'APP-' + Date.now(),
@@ -868,35 +932,23 @@
                 motivation: motivationVal,
                 date: new Date().toLocaleString('km-KH'),
                 status: 'Pending',
-                adminNotes: ''
+                adminNotes: '',
+                staffId: null
             };
-
             await saveApplicationToDB(newApp);
-
             document.getElementById('publicRegisterForm').reset();
             updateCharCounter();
-
             document.getElementById('successModal').classList.remove('hidden');
         }
+        function closeSuccessModal() { document.getElementById('successModal').classList.add('hidden'); }
 
-        function closeSuccessModal() {
-            document.getElementById('successModal').classList.add('hidden');
-        }
-
-        // ADMIN PANEL & LOGO MANAGEMENT
-        function openAdminModal() {
-            document.getElementById('adminModal').classList.remove('hidden');
-        }
-
-        function closeAdminModal() {
-            document.getElementById('adminModal').classList.add('hidden');
-        }
+        // ADMIN PANEL
+        function openAdminModal() { document.getElementById('adminModal').classList.remove('hidden'); }
+        function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
 
         async function handleAdminLogin(e) {
             e.preventDefault();
             const pass = document.getElementById('adminPasswordInput').value;
-
-            // Password is verified securely on the server
             if (await verifyAdminPassword(pass)) {
                 ADMIN_PASSWORD = pass;
                 document.getElementById('adminLoginView').classList.add('hidden');
@@ -904,12 +956,12 @@
                 document.getElementById('adminDashboardView').classList.add('flex');
                 document.getElementById('loginErrorMsg').classList.add('hidden');
                 await migrateLocalDataToServer();
-                renderAdminApplications();
+                switchAdminTab('apps');
+                computeAndRenderStats();
             } else {
                 document.getElementById('loginErrorMsg').classList.remove('hidden');
             }
         }
-
         function adminLogout() {
             ADMIN_PASSWORD = '';
             document.getElementById('adminPasswordInput').value = '';
@@ -919,24 +971,38 @@
         }
 
         function switchAdminTab(tab) {
-            if (tab === 'apps') {
-                document.getElementById('adminTabApps').classList.remove('hidden');
-                document.getElementById('adminTabSettings').classList.add('hidden');
-                document.getElementById('tabAppsBtn').className = "pb-2 border-b-2 border-neonBlue text-neonBlue";
-                document.getElementById('tabSettingsBtn').className = "pb-2 border-b-2 border-transparent text-slate-400 hover:text-white";
-            } else {
-                document.getElementById('adminTabApps').classList.add('hidden');
-                document.getElementById('adminTabSettings').classList.remove('hidden');
-                document.getElementById('tabAppsBtn').className = "pb-2 border-b-2 border-transparent text-slate-400 hover:text-white";
-                document.getElementById('tabSettingsBtn').className = "pb-2 border-b-2 border-neonBlue text-neonBlue";
+            activeAdminTab = tab;
+            const views = { apps: 'adminTabApps', staff: 'adminTabStaff', settings: 'adminTabSettings' };
+            const btns = { apps: 'tabAppsBtn', staff: 'tabStaffBtn', settings: 'tabSettingsBtn' };
+            Object.keys(views).forEach(key => {
+                document.getElementById(views[key]).classList.toggle('hidden', key !== tab);
+                document.getElementById(btns[key]).className = key === tab
+                    ? "pb-2 border-b-2 border-neonBlue text-neonBlue whitespace-nowrap"
+                    : "pb-2 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap";
+            });
+            if (tab === 'staff') renderAdminStaff();
+            if (tab === 'apps') renderAdminApplications();
+        }
+
+        function skeletonRows(n) {
+            return Array(n || 3).fill('<div class="row-item p-3.5 h-14 skeleton-pulse"></div>').join('');
+        }
+
+        function statusBadgeClass(status) {
+            switch (status) {
+                case 'Approved': return 'border-neonGreen/50 text-neonGreen bg-neonGreen/10';
+                case 'Rejected': return 'border-rose-500/50 text-rose-300 bg-rose-500/10';
+                case 'Under Review': return 'border-neonBlue/50 text-neonBlue bg-neonBlue/10';
+                default: return 'border-slate-600 text-slate-300 bg-slate-800/50';
             }
         }
 
         async function renderAdminApplications() {
+            const container = document.getElementById('applicationsContainer');
+            container.innerHTML = skeletonRows(3);
             const apps = await getAllApplicationsFromDB();
             const search = document.getElementById('adminSearchInput').value.toLowerCase();
             const filterStatus = document.getElementById('adminStatusFilter').value;
-
             document.getElementById('appCountBadge').innerText = apps.length;
 
             const filtered = apps.filter(a => {
@@ -945,116 +1011,274 @@
                 return matchSearch && matchStatus;
             });
 
-            const container = document.getElementById('applicationsContainer');
-
             if (filtered.length === 0) {
-                container.innerHTML = `
-                    <div class="text-center py-12 text-slate-500 text-xs">
-                        <i class="fa-solid fa-inbox text-3xl mb-2 block"></i>
-                        មិនមានទិន្នន័យពាក្យស្នើសុំឡើយ
-                    </div>
-                `;
+                container.innerHTML = `<div class="text-center py-12 text-slate-500 text-xs"><i class="fa-solid fa-inbox text-3xl mb-2 block"></i>មិនមានទិន្នន័យពាក្យស្នើសុំឡើយ</div>`;
                 return;
             }
 
             container.innerHTML = filtered.map(app => `
-                <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 hover:border-neonBlue/40 transition text-xs relative space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2">
-                        <span class="px-2 py-0.5 rounded-full font-bold text-[10px] uppercase bg-neonBlue/20 text-neonBlue border border-neonBlue/40">
-                            ${app.position}
-                        </span>
+                <div class="row-item p-3.5 flex items-center justify-between gap-3 cursor-pointer" onclick="openProfileModal('application','${app.id}')">
+                    <div class="min-w-0">
                         <div class="flex items-center gap-2">
-                            <span class="text-[10px] text-slate-400">${app.date}</span>
-                            <select onchange="updateAppStatus('${app.id}', this.value)" class="bg-slate-950 border border-slate-700 text-[10px] text-white rounded px-2 py-0.5">
-                                <option value="Pending" ${app.status==='Pending'?'selected':''}>Pending</option>
-                                <option value="Under Review" ${app.status==='Under Review'?'selected':''}>Under Review</option>
-                                <option value="Approved" ${app.status==='Approved'?'selected':''}>Approved</option>
-                                <option value="Rejected" ${app.status==='Rejected'?'selected':''}>Rejected</option>
-                            </select>
+                            <p class="text-xs font-bold text-white truncate">${escapeHtml(app.nickname)}</p>
+                            <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-slate-800 text-slate-300 shrink-0">${escapeHtml(app.position)}</span>
                         </div>
+                        <p class="text-[10px] text-slate-500 truncate mt-0.5">${escapeHtml(app.date)}</p>
                     </div>
-
-                    <div class="grid grid-cols-2 gap-2 text-slate-200">
-                        <div><strong>Nickname:</strong> <span class="text-neonGreen">${app.nickname}</span></div>
-                        <div><strong>Account:</strong> ${app.accountName}</div>
-                        <div class="truncate"><strong>Link:</strong> <a href="${app.accountLink}" target="_blank" class="text-neonBlue underline">${app.accountLink}</a></div>
-                        <div class="truncate"><strong>Video:</strong> <a href="${app.videoLink}" target="_blank" class="text-neonPink underline">${app.videoLink}</a></div>
-                    </div>
-
-                    <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-[11px] text-slate-300">
-                        <strong class="text-eggYolk block mb-0.5">មូលហេតុ/ការប្តេជ្ញាចិត្ត៖</strong>
-                        ${app.motivation}
-                    </div>
-
-                    <div class="flex items-center justify-between pt-1">
-                        <input type="text" placeholder="បន្ថែម Admin Note..." value="${app.adminNotes || ''}" 
-                               onchange="updateAdminNote('${app.id}', this.value)"
-                               class="bg-slate-950 border border-slate-800 rounded px-2 py-1 text-[11px] text-slate-300 w-2/3">
-                        
-                        <button onclick="deleteAppRecord('${app.id}')" class="px-2.5 py-1 rounded bg-rose-950/80 border border-rose-700 text-rose-300 hover:bg-rose-900 text-[11px]">
-                            <i class="fa-solid fa-trash"></i> Delete
-                        </button>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[10px] font-bold px-2 py-1 rounded-full border ${statusBadgeClass(app.status)}">${escapeHtml(app.status)}</span>
+                        <i class="fa-solid fa-chevron-right text-slate-600 text-xs"></i>
                     </div>
                 </div>
             `).join('');
         }
 
-        async function updateAppStatus(id, newStatus) {
-            const apps = await getAllApplicationsFromDB();
-            const app = apps.find(a => a.id === id);
-            if (app) {
-                app.status = newStatus;
-                await saveApplicationToDB(app);
-                showToast("បានប្តូរ Status រួចរាល់");
-            }
-        }
+        async function renderAdminStaff() {
+            const container = document.getElementById('staffContainer');
+            container.innerHTML = skeletonRows(3);
+            const staff = await getAllStaffFromDB();
+            const search = document.getElementById('staffSearchInput').value.toLowerCase();
+            document.getElementById('staffCountBadge').innerText = staff.length;
 
-        async function updateAdminNote(id, noteVal) {
-            const apps = await getAllApplicationsFromDB();
-            const app = apps.find(a => a.id === id);
-            if (app) {
-                app.adminNotes = noteVal;
-                await saveApplicationToDB(app);
-                showToast("បានរក្សាទុក Admin Note");
-            }
-        }
+            const filtered = staff.filter(s => s.name.toLowerCase().includes(search));
 
-        async function deleteAppRecord(id) {
-            if (confirm("តើអ្នកពិតជាចង់លុបទិន្នន័យនេះមែនទេ?")) {
-                await deleteApplicationFromDB(id);
-                renderAdminApplications();
-                showToast("បានលុបទិន្នន័យជោគជ័យ", "info");
-            }
-        }
-
-        async function exportApplicationsCSV() {
-            const apps = await getAllApplicationsFromDB();
-            if (apps.length === 0) {
-                alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ");
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-500 text-xs"><i class="fa-solid fa-user-group text-3xl mb-2 block"></i>មិនទាន់មានបុគ្គលិកនៅឡើយទេ</div>`;
                 return;
             }
 
-            let csvContent = "data:text/csv;charset=utf-8,ID,Nickname,AccountName,Position,Status,AccountLink,VideoLink,Date\n";
-            apps.forEach(a => {
-                csvContent += `"${a.id}","${a.nickname}","${a.accountName}","${a.position}","${a.status}","${a.accountLink}","${a.videoLink}","${a.date}"\n`;
-            });
+            container.innerHTML = filtered.map(s => `
+                <div class="row-item p-3.5 flex items-center justify-between gap-3 cursor-pointer" onclick="openProfileModal('staff','${s.id}')">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-neonBlue to-neonGreen flex items-center justify-center text-[11px] font-black text-slate-950 shrink-0">${initials(s.name)}</div>
+                        <div class="min-w-0">
+                            <p class="text-xs font-bold text-white truncate">${escapeHtml(s.name)}</p>
+                            <p class="text-[10px] text-slate-400 truncate">${escapeHtml(s.position)}</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                        <span class="text-xs font-black text-neonGreen tabnum">$${Number(s.salary || 0).toLocaleString()}</span>
+                        <i class="fa-solid fa-chevron-right text-slate-600 text-xs"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
 
+        async function computeAndRenderStats() {
+            const apps = await getAllApplicationsFromDB();
+            const staff = await getAllStaffFromDB();
+            const pending = apps.filter(a => a.status === 'Pending').length;
+            const payroll = staff.reduce((sum, s) => sum + (Number(s.salary) || 0), 0);
+            document.getElementById('statApps').innerText = apps.length;
+            document.getElementById('statPending').innerText = pending;
+            document.getElementById('statStaff').innerText = staff.length;
+            document.getElementById('statPayroll').innerText = '$' + payroll.toLocaleString();
+        }
+
+        // PROFILE MODAL (shared by Applications and Staff)
+        let currentProfile = { type: null, id: null };
+
+        async function openProfileModal(type, id) {
+            currentProfile = { type, id };
+            const modal = document.getElementById('profileModal');
+            const inner = document.getElementById('profileModalInner');
+            inner.innerHTML = `<div class="py-16 text-center text-slate-500 text-xs skeleton-pulse">កំពុងផ្ទុក...</div>`;
+            modal.classList.remove('hidden');
+
+            let data;
+            if (type === 'staff') {
+                if (id) {
+                    const list = await getAllStaffFromDB();
+                    data = list.find(s => s.id === id);
+                } else {
+                    data = { id: null, name: '', position: 'Website Promoter', salary: 0, notes: '' };
+                }
+            } else {
+                const list = await getAllApplicationsFromDB();
+                data = list.find(a => a.id === id);
+            }
+
+            if (!data) {
+                inner.innerHTML = `<div class="py-16 text-center text-slate-500 text-xs">រកមិនឃើញទិន្នន័យទេ</div>`;
+                return;
+            }
+            inner.innerHTML = buildProfileHTML(type, data);
+        }
+        function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
+
+        function buildProfileHTML(type, data) {
+            if (type === 'staff') {
+                const isNew = !data.id;
+                const positions = ['Website Promoter', 'Brand Ambassador', 'Both Promoter & BA', 'ផ្សេងៗ'];
+                return `
+                    <div class="flex flex-col items-center text-center mb-5">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-neonBlue to-neonGreen flex items-center justify-center text-2xl font-black text-slate-950 shadow-[0_0_20px_rgba(0,240,255,0.4)]">${initials(data.name || '?')}</div>
+                        <span class="text-[10px] uppercase tracking-wide text-slate-400 mt-2 font-bold">${isNew ? 'បុគ្គលិកថ្មី' : 'ប្រវត្តិរូបបុគ្គលិក'}</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ឈ្មោះ</label>
+                            <input id="profileNameInput" type="text" value="${escapeHtml(data.name || '')}" placeholder="ឈ្មោះបុគ្គលិក" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">តួនាទី</label>
+                            <select id="profilePositionInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                ${positions.map(p => `<option value="${p}" ${data.position === p ? 'selected' : ''}>${p}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ប្រាក់ខែ (USD $)</label>
+                            <input id="profileSalaryInput" type="number" min="0" step="1" value="${Number(data.salary) || 0}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonGreen tabnum">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">កំណត់ចំណាំ</label>
+                            <textarea id="profileNotesInput" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-slate-500">${escapeHtml(data.notes || '')}</textarea>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-5">
+                        ${isNew ? '' : `<button onclick="handleDeleteStaff('${data.id}')" class="px-4 py-3 rounded-xl bg-rose-950/80 border border-rose-700 text-rose-300 text-xs font-bold hover:bg-rose-900"><i class="fa-solid fa-trash"></i></button>`}
+                        <button onclick="handleSaveStaff('${data.id || ''}')" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-neonGreen to-neonBlue text-slate-950 text-xs font-black uppercase tracking-wide">រក្សាទុក</button>
+                    </div>
+                `;
+            } else {
+                const statusOptions = ['Pending', 'Under Review', 'Approved', 'Rejected'];
+                const promoteBlock = data.staffId
+                    ? `<button onclick="openProfileModal('staff','${data.staffId}')" class="w-full py-3 rounded-xl bg-slate-800 border border-neonGreen/50 text-neonGreen text-xs font-bold"><i class="fa-solid fa-check mr-1"></i> ជាបុគ្គលិករួចហើយ — មើល Profile</button>`
+                    : (data.status === 'Approved' ? `<button onclick="promoteToStaff('${data.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-neonGreen to-neonBlue text-slate-950 text-xs font-black uppercase">ដំឡើងជាបុគ្គលិក</button>` : '');
+                return `
+                    <div class="flex flex-col items-center text-center mb-5">
+                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-neonPink to-neonOrange flex items-center justify-center text-2xl font-black text-white shadow-[0_0_20px_rgba(255,0,127,0.4)]">${initials(data.nickname || data.accountName)}</div>
+                        <h3 class="text-base font-extrabold text-white mt-3">${escapeHtml(data.nickname)}</h3>
+                        <span class="text-[11px] text-slate-400">${escapeHtml(data.accountName)}</span>
+                    </div>
+                    <div class="space-y-2.5 text-xs">
+                        <div class="row-item p-3 flex justify-between"><span class="text-slate-400">តួនាទី</span><span class="font-bold text-white">${escapeHtml(data.position)}</span></div>
+                        <div class="row-item p-3 flex justify-between"><span class="text-slate-400">កាលបរិច្ឆេទ</span><span class="text-white">${escapeHtml(data.date)}</span></div>
+                        <div class="row-item p-3 truncate"><a href="${data.accountLink}" target="_blank" class="text-neonBlue underline break-all">${escapeHtml(data.accountLink)}</a></div>
+                        <div class="row-item p-3 truncate"><a href="${data.videoLink}" target="_blank" class="text-neonPink underline break-all">${escapeHtml(data.videoLink)}</a></div>
+                        <div class="row-item p-3"><strong class="text-eggYolk block mb-1">មូលហេតុ៖</strong>${escapeHtml(data.motivation)}</div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ស្ថានភាព</label>
+                            <select id="profileStatusInput" onchange="handleStatusChange('${data.id}', this.value)" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+                                ${statusOptions.map(s => `<option value="${s}" ${data.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Admin Note</label>
+                            <textarea id="profileNoteInput" onchange="handleNoteChange('${data.id}', this.value)" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white">${escapeHtml(data.adminNotes || '')}</textarea>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-5">
+                        <button onclick="handleDeleteApplication('${data.id}')" class="px-4 py-3 rounded-xl bg-rose-950/80 border border-rose-700 text-rose-300 text-xs font-bold hover:bg-rose-900"><i class="fa-solid fa-trash"></i></button>
+                        ${promoteBlock ? `<div class="flex-1">${promoteBlock}</div>` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        async function handleDeleteApplication(id) {
+            if (!confirm('តើអ្នកពិតជាចង់លុបពាក្យស្នើសុំនេះមែនទេ?')) return;
+            await deleteApplicationFromDB(id);
+            closeProfileModal();
+            if (activeAdminTab === 'apps') renderAdminApplications();
+            computeAndRenderStats();
+            showToast('បានលុបទិន្នន័យជោគជ័យ', 'info');
+        }
+
+        async function handleSaveStaff(id) {
+            const name = document.getElementById('profileNameInput').value.trim();
+            const position = document.getElementById('profilePositionInput').value;
+            const salary = parseFloat(document.getElementById('profileSalaryInput').value) || 0;
+            const notes = document.getElementById('profileNotesInput').value;
+            if (!name) { showToast('សូមបញ្ចូលឈ្មោះ', 'error'); return; }
+            const staffData = {
+                id: id || ('STAFF-' + Date.now()),
+                name, position, salary, notes,
+                updatedAt: new Date().toLocaleString('km-KH')
+            };
+            await saveStaffToDB(staffData);
+            closeProfileModal();
+            if (activeAdminTab === 'staff') renderAdminStaff();
+            computeAndRenderStats();
+            showToast('បានរក្សាទុកប្រវត្តិរូបបុគ្គលិក');
+        }
+
+        async function handleDeleteStaff(id) {
+            if (!confirm('តើអ្នកពិតជាចង់លុបបុគ្គលិកនេះមែនទេ?')) return;
+            await deleteStaffFromDB(id);
+            closeProfileModal();
+            if (activeAdminTab === 'staff') renderAdminStaff();
+            computeAndRenderStats();
+            showToast('បានលុបទិន្នន័យជោគជ័យ', 'info');
+        }
+
+        async function promoteToStaff(appId) {
+            const apps = await getAllApplicationsFromDB();
+            const app = apps.find(a => a.id === appId);
+            if (!app) return;
+            const staffData = {
+                id: 'STAFF-' + Date.now(),
+                name: app.nickname,
+                position: app.position,
+                salary: 0,
+                notes: '',
+                linkedApplicationId: app.id,
+                updatedAt: new Date().toLocaleString('km-KH')
+            };
+            await saveStaffToDB(staffData);
+            app.staffId = staffData.id;
+            await saveApplicationToDB(app);
+            computeAndRenderStats();
+            showToast('បានដំឡើងជាបុគ្គលិកជោគជ័យ! សូមកំណត់ប្រាក់ខែ');
+            openProfileModal('staff', staffData.id);
+        }
+
+        async function handleStatusChange(id, newStatus) {
+            const apps = await getAllApplicationsFromDB();
+            const app = apps.find(a => a.id === id);
+            if (app) { app.status = newStatus; await saveApplicationToDB(app); showToast("បានប្តូរ Status រួចរាល់"); computeAndRenderStats(); if (activeAdminTab === 'apps') renderAdminApplications(); }
+        }
+        async function handleNoteChange(id, noteVal) {
+            const apps = await getAllApplicationsFromDB();
+            const app = apps.find(a => a.id === id);
+            if (app) { app.adminNotes = noteVal; await saveApplicationToDB(app); showToast("បានរក្សាទុក Admin Note"); }
+        }
+
+        function downloadCSV(csvContent, filename) {
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
             link.setAttribute("href", encodedUri);
-            link.setAttribute("download", `DMZS_Applications_${Date.now()}.csv`);
+            link.setAttribute("download", filename);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
         }
 
-        // SAVE & LOAD LOGO IN INDEXEDDB
+        async function exportCurrentTabCSV() {
+            if (activeAdminTab === 'staff') {
+                const staff = await getAllStaffFromDB();
+                if (staff.length === 0) { alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ"); return; }
+                let csv = "data:text/csv;charset=utf-8,ID,Name,Position,Salary,Notes\n";
+                staff.forEach(s => { csv += `"${s.id}","${s.name}","${s.position}","${s.salary}","${(s.notes || '').replace(/"/g, '""')}"\n`; });
+                downloadCSV(csv, `DMZS_Staff_${Date.now()}.csv`);
+            } else if (activeAdminTab === 'settings') {
+                alert("គ្មានទិន្នន័យសម្រាប់ Export នៅទំព័រនេះទេ");
+            } else {
+                const apps = await getAllApplicationsFromDB();
+                if (apps.length === 0) { alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ"); return; }
+                let csv = "data:text/csv;charset=utf-8,ID,Nickname,AccountName,Position,Status,AccountLink,VideoLink,Date\n";
+                apps.forEach(a => { csv += `"${a.id}","${a.nickname}","${a.accountName}","${a.position}","${a.status}","${a.accountLink}","${a.videoLink}","${a.date}"\n`; });
+                downloadCSV(csv, `DMZS_Applications_${Date.now()}.csv`);
+            }
+        }
+
+        // LOGO & SITE SETTINGS
         async function saveNewLogo() {
             const fileInput = document.getElementById('logoFileInput');
             if (fileInput.files && fileInput.files[0]) {
                 const file = fileInput.files[0];
                 const reader = new FileReader();
-                reader.onload = async function(e) {
+                reader.onload = async function (e) {
                     const base64Img = e.target.result;
                     await saveSettingToDB('customLogo', base64Img);
                     applyLogoToUI(base64Img);
@@ -1065,64 +1289,44 @@
                 alert("សូមជ្រើសរើសរូបភាព Logo ជាមុនសិន!");
             }
         }
-
         function applyLogoToUI(logoDataUrl) {
             if (!logoDataUrl) return;
             const wrapper = document.getElementById('headerLogoWrapper');
             wrapper.innerHTML = `<img src="${logoDataUrl}" class="w-full h-full object-cover rounded-[10px]">`;
-
             const adminPreview = document.getElementById('adminLogoPreview');
             const adminPlaceholder = document.getElementById('adminLogoPlaceholder');
             adminPreview.src = logoDataUrl;
             adminPreview.classList.remove('hidden');
             adminPlaceholder.classList.add('hidden');
         }
-
         async function saveSiteSettings() {
             const tg = document.getElementById('settingTelegram').value;
             const fb = document.getElementById('settingFacebook').value;
-
             await saveSettingToDB('telegramLink', tg);
             await saveSettingToDB('facebookLink', fb);
-
             document.getElementById('telegramLinkBtn').href = tg;
             document.getElementById('facebookLinkBtn').href = fb;
-
             showToast("បានរក្សាទុកការកំណត់ Site រួចរាល់!");
         }
-
         async function loadSiteSettings() {
             const savedLogo = await getSettingFromDB('customLogo');
             if (savedLogo) applyLogoToUI(savedLogo);
-
             const tg = await getSettingFromDB('telegramLink');
             const fb = await getSettingFromDB('facebookLink');
-
-            if (tg) {
-                document.getElementById('telegramLinkBtn').href = tg;
-                document.getElementById('settingTelegram').value = tg;
-            }
-            if (fb) {
-                document.getElementById('facebookLinkBtn').href = fb;
-                document.getElementById('settingFacebook').value = fb;
-            }
+            if (tg) { document.getElementById('telegramLinkBtn').href = tg; document.getElementById('settingTelegram').value = tg; }
+            if (fb) { document.getElementById('facebookLinkBtn').href = fb; document.getElementById('settingFacebook').value = fb; }
         }
 
         function showToast(msg, type = "success") {
             const toast = document.getElementById('toast');
             document.getElementById('toastMsg').innerText = msg;
             toast.classList.remove('translate-x-full');
-            setTimeout(() => {
-                toast.classList.add('translate-x-full');
-            }, 3200);
+            setTimeout(() => { toast.classList.add('translate-x-full'); }, 3200);
         }
-
-        function goHome() {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
+        function goHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
         // INITIALIZATION
-        window.onload = async function() {
+        window.onload = async function () {
             try { await initDB(); } catch (err) { console.warn('Local DB unavailable', err); }
             initFallingAnimation();
             await loadSiteSettings();
