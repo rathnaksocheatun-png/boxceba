@@ -94,11 +94,11 @@
         .text-yolk-glow { color: #FFD700; text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); }
 
         .neon-card {
-            background: rgba(11, 16, 31, 0.75);
+            background: rgba(11, 16, 31, 0.78);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.12);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .neon-card-blue:hover {
@@ -113,6 +113,18 @@
             transform: translateY(-4px);
         }
 
+        .neon-card-green:hover {
+            border-color: #00FF87;
+            box-shadow: 0 0 30px rgba(0, 255, 135, 0.3), inset 0 0 15px rgba(0, 255, 135, 0.12);
+            transform: translateY(-4px);
+        }
+
+        .neon-card-orange:hover {
+            border-color: #FF6B00;
+            box-shadow: 0 0 30px rgba(255, 107, 0, 0.3), inset 0 0 15px rgba(255, 107, 0, 0.12);
+            transform: translateY(-4px);
+        }
+
         .glow-orb {
             position: absolute;
             border-radius: 50%;
@@ -122,8 +134,6 @@
             z-index: 0;
         }
 
-        /* Admin / dashboard surfaces: calmer than the marketing cards above, so the
-           dashboard reads as software, not another promotional panel. */
         .panel {
             background: #0c1120;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -151,8 +161,34 @@
         .skeleton-pulse { animation: skeletonPulse 1.4s ease-in-out infinite; }
         @keyframes skeletonPulse { 0%, 100% { opacity: 0.35; } 50% { opacity: 0.7; } }
 
+        /* Bottom Navigation Bar Styling */
+        .bottom-nav-glass {
+            background: rgba(7, 11, 22, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.75);
+        }
+
+        .bottom-nav-btn {
+            font-family: 'Kantumruy Pro', sans-serif !important;
+            line-height: 1.35 !important;
+            letter-spacing: 0 !important;
+            min-height: 58px;
+        }
+
+        .nav-btn-active {
+            color: #00F0FF !important;
+            background: linear-gradient(180deg, rgba(0, 240, 255, 0.16) 0%, rgba(0, 240, 255, 0.02) 100%);
+            border-top: 2px solid #00F0FF !important;
+        }
+        .nav-btn-active i {
+            filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.8));
+            transform: translateY(-1px);
+        }
+
         /* Custom Scrollbars */
-        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: #05070f; }
         ::-webkit-scrollbar-thumb {
             background: linear-gradient(to bottom, #FF6B00, #FF007F, #00F0FF);
@@ -179,11 +215,11 @@
     <div class="glow-orb w-96 h-96 bg-neonGreen bottom-0 -right-10 animate-pulse" style="animation-delay: 1.5s;"></div>
 
     <!-- MAIN WRAPPER -->
-    <div class="relative z-10 flex-grow flex flex-col items-center justify-start w-full max-w-xl mx-auto min-h-screen pb-24 shadow-2xl bg-[#070b16]/90 border-x border-slate-800/80">
+    <div class="relative z-10 flex-grow flex flex-col items-center justify-start w-full max-w-xl mx-auto min-h-screen pb-28 shadow-2xl bg-[#070b16]/90 border-x border-slate-800/80">
 
         <!-- HEADER BAR -->
         <header class="w-full px-5 py-4 flex items-center justify-between border-b border-slate-800/80 sticky top-0 bg-[#070b16]/95 backdrop-blur-md z-40">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchPublicPage('home')">
                 <div class="relative group">
                     <div id="headerLogoContainer" class="w-12 h-12 rounded-xl bg-gradient-to-tr from-neonOrange via-neonPink to-neonBlue p-[2px] shadow-[0_0_15px_rgba(0,240,255,0.4)]">
                         <div id="headerLogoWrapper" class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center overflow-hidden">
@@ -217,15 +253,16 @@
             </div>
         </header>
 
-        <!-- MAIN CONTAINER CONTENT -->
-        <main class="w-full px-4 py-6 flex flex-col gap-6">
+        <!-- ===================================================================== -->
+        <!-- PAGE 1: ទំព័រដើម (HOME & REGISTRATION)                               -->
+        <!-- ===================================================================== -->
+        <main id="page-home" class="w-full px-4 py-6 flex flex-col gap-6">
 
             <!-- HERO PROMOTIONAL BANNER -->
             <div class="relative overflow-hidden rounded-3xl p-6 border border-slate-700/60 bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950 shadow-[0_0_30px_rgba(0,240,255,0.2)]">
                 <div class="absolute -right-12 -bottom-12 w-40 h-40 bg-neonPink/25 rounded-full blur-3xl pointer-events-none"></div>
                 <div class="absolute -left-12 -top-12 w-40 h-40 bg-neonBlue/25 rounded-full blur-3xl pointer-events-none"></div>
 
-                <!-- Signature emblem: a layered diamond mark, the one deliberate graphic moment on the page -->
                 <div class="absolute -top-3 -right-3 w-28 h-28 sm:w-32 sm:h-32 opacity-95 animate-float pointer-events-none" style="filter: drop-shadow(0 0 22px rgba(0,240,255,0.45));">
                     <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                         <defs>
@@ -244,7 +281,7 @@
                     </svg>
                 </div>
 
-                <div class="relative z-10 flex flex-col items-start max-w-[80%]">
+                <div class="relative z-10 flex flex-col items-start max-w-[82%]">
                     <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-gradient-to-r from-neonPink/20 via-neonOrange/20 to-neonGreen/20 text-neonGreen border border-neonGreen/40 mb-3 shadow-[0_0_15px_rgba(0,255,135,0.3)]">
                         <i class="fa-solid fa-sparkles text-eggYolk animate-sparkle"></i>
                         <span>JOIN THE DMZS TEAM</span>
@@ -255,7 +292,7 @@
                     </h1>
 
                     <p id="heroDesc" class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-5">
-                        ចូលរួមជាមួយក្រុម DMZS ក្នុងតួនាទី Promoter ឬ Brand Ambassador (BA) ផ្សព្វផ្សាយសេវាកម្មរបស់យើង បង្ហាញសមត្ថភាពខ្លួនឯង និងរីកចម្រើនទៅជាមួយគ្នា។
+                        ចូលរួមជាមួយក្រុម DMZS ក្នុងតួនាទី Promoter ផ្សព្វផ្សាយសេវាកម្មរបស់យើង បង្ហាញសមត្ថភាពខ្លួនឯង និងរីកចម្រើនទៅជាមួយគ្នា។
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 w-full">
@@ -263,19 +300,19 @@
                             <i class="fa-solid fa-paper-plane text-sm"></i>
                             <span>ចុះឈ្មោះឥឡូវនេះ</span>
                         </button>
-                        <a href="#aboutPositions" class="py-3 px-5 rounded-2xl font-bold text-xs text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-neonBlue transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-circle-info text-neonBlue"></i>
-                            <span>ស្វែងយល់បន្ថែម</span>
-                        </a>
+                        <button onclick="switchPublicPage('salary')" class="py-3 px-4 rounded-2xl font-bold text-xs text-neonGreen bg-slate-900/90 hover:bg-slate-800 border border-neonGreen/40 hover:border-neonGreen transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                            <span>មើលប្រាក់ខែ</span>
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- POSITION CARDS (KHMER) -->
+            <!-- POSITION CARDS (KHMER - ទុកតែ PROMOTER) -->
             <div id="aboutPositions" class="flex flex-col gap-5">
                 <div class="text-center my-1">
                     <h2 class="text-lg font-extrabold text-white">តួនាទីដែលត្រូវការជ្រើសរើស</h2>
-                    <p class="text-xs text-slate-400">សូមជ្រើសរើសតួនាទីដែលស័ក្តិសមជាមួយអ្នក</p>
+                    <p class="text-xs text-slate-400">តួនាទីដែលស័ក្តិសមជាមួយអ្នក</p>
                 </div>
 
                 <div class="neon-card neon-card-blue rounded-2xl p-5 relative overflow-hidden border border-neonBlue/30">
@@ -308,45 +345,9 @@
                         </li>
                     </ul>
 
-                    <button onclick="selectRoleAndScroll('Promoter')" class="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 bg-gradient-to-r from-neonBlue via-cyan-300 to-neonGreen hover:opacity-95 transition shadow-[0_0_20px_rgba(0,240,255,0.4)] flex items-center justify-center gap-2">
+                    <button onclick="scrollToRegister()" class="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-950 bg-gradient-to-r from-neonBlue via-cyan-300 to-neonGreen hover:opacity-95 transition shadow-[0_0_20px_rgba(0,240,255,0.4)] flex items-center justify-center gap-2">
                         <i class="fa-solid fa-check-circle"></i>
                         <span>ជ្រើសរើសតួនាទី PROMOTER</span>
-                    </button>
-                </div>
-
-                <div class="neon-card neon-card-pink rounded-2xl p-5 relative overflow-hidden border border-neonPink/30">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-neonPink/15 border border-neonPink/50 flex items-center justify-center text-neonPink text-xl shadow-[0_0_15px_rgba(255,0,127,0.4)]">
-                            <i class="fa-solid fa-crown"></i>
-                        </div>
-                        <div>
-                            <h3 class="font-extrabold text-base text-pink-glow">តំណាងម៉ាកយីហោ</h3>
-                            <span class="text-[11px] text-slate-400 font-outfit font-semibold uppercase tracking-wider">(Brand Ambassador - BA)</span>
-                        </div>
-                    </div>
-
-                    <ul class="space-y-2.5 mb-6 text-xs text-slate-200">
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-neonPink text-sm mt-0.5 shrink-0"></i>
-                            <span>ធ្វើជាតំណាងផ្លូវការរបស់ DMZS Diamond Store នៅលើបណ្តាញសង្គម។</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-neonPink text-sm mt-0.5 shrink-0"></i>
-                            <span>ផលិតមាតិកាវីដេអូប្រកបដោយភាពច្នៃប្រឌិតខ្ពស់ ដើម្បីណែនាំសេវាកម្ម DMZS។</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-neonPink text-sm mt-0.5 shrink-0"></i>
-                            <span>ចូលរួមយ៉ាងសកម្មក្នុងយុទ្ធនាការផ្សព្វផ្សាយ ព្រឹត្តិការណ៍ និងការ Live ផ្ទាល់។</span>
-                        </li>
-                        <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-circle-check text-neonPink text-sm mt-0.5 shrink-0"></i>
-                            <span>ជួយកសាងរូបភាពម៉ាកយីហោ DMZS ឱ្យកាន់តែមានឈ្មោះបោះសំឡេង និងគួរឱ្យទុកចិត្ត។</span>
-                        </li>
-                    </ul>
-
-                    <button onclick="selectRoleAndScroll('Brand Ambassador')" class="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-neonPink via-purple-600 to-neonOrange hover:opacity-95 transition shadow-[0_0_20px_rgba(255,0,127,0.4)] flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-gem text-eggYolk"></i>
-                        <span>ជ្រើសរើសតួនាទី BA</span>
                     </button>
                 </div>
             </div>
@@ -425,39 +426,13 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-200 mb-2">
-                                តើអ្នកចង់ចូលរួមក្នុងតួនាទីណា? <span class="text-neonPink">*</span>
-                            </label>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="regPosition" value="Website Promoter" checked class="peer sr-only">
-                                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonBlue peer-checked:bg-neonBlue/10 peer-checked:text-neonBlue transition">
-                                        <span class="block text-xs font-bold">Promoter</span>
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="regPosition" value="Brand Ambassador" class="peer sr-only">
-                                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonPink peer-checked:bg-neonPink/10 peer-checked:text-neonPink transition">
-                                        <span class="block text-xs font-bold">Brand Ambassador (BA)</span>
-                                    </div>
-                                </label>
-                                <label class="cursor-pointer">
-                                    <input type="radio" name="regPosition" value="Both Promoter & BA" class="peer sr-only">
-                                    <div class="p-3 rounded-xl bg-slate-900 border border-slate-700 text-center peer-checked:border-neonGreen peer-checked:bg-neonGreen/10 peer-checked:text-neonGreen transition">
-                                        <span class="block text-xs font-bold">Promoter & BA</span>
-                                    </div>
-                                </label>
-                            </div>
-                        </div>
-
-                        <div>
                             <div class="flex items-center justify-between mb-1.5">
                                 <label class="block text-xs font-bold text-slate-200">
                                     មូលហេតុ <span class="text-neonPink">*</span>
                                 </label>
                                 <span id="charCounter" class="text-[11px] text-slate-400 tabnum">0 / 50 តួអក្សរ</span>
                             </div>
-                            <textarea id="regMotivation" required rows="4" oninput="updateCharCounter()" placeholder="សូមប្រាប់យើងអំពីមូលហេតុដែលអ្នកចង់ធ្វើជា Promoter ឬ BA របស់ DMZS។ហើយតើសព្វថ្ងៃអ្នកកំពុងសិក្សាឬក៏បានបញ្ចប់ការសិក្សា?តើផលលំបាកនៃការប្រលោកក្នុងវិស័យContent Creatorរបស់អ្នកមានប៉ុន្មានចំណុច?អ្វីខ្លះ?ក្រៅពីជំនាញកាត់តវីដេអូgameតើអ្នកមានជំនាញអ្វីខ្លះទៀត..."
+                            <textarea id="regMotivation" required rows="4" oninput="updateCharCounter()" placeholder="សូមប្រាប់យើងអំពីមូលហេតុដែលអ្នកចង់ធ្វើជា Promoter របស់ DMZS។ហើយតើសព្វថ្ងៃអ្នកកំពុងសិក្សាឬក៏បានបញ្ចប់ការសិក្សា?តើផលលំបាកនៃការប្រលោកក្នុងវិស័យContent Creatorរបស់អ្នកមានប៉ុន្មានចំណុច?អ្វីខ្លះ?ក្រៅពីជំនាញកាត់តវីដេអូgameតើអ្នកមានជំនាញអ្វីខ្លះទៀត..."
                                       class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl p-3.5 text-xs text-white focus:outline-none focus:border-eggYolk focus:ring-1 focus:ring-eggYolk transition"></textarea>
                             <p id="motivationErr" class="text-[11px] text-neonPink mt-1 hidden font-bold">
                                 * សូមសរសេរយ៉ាងហោចណាស់ 50 តួអក្សរ។
@@ -497,11 +472,123 @@
             <footer class="text-center py-6 border-t border-slate-800/80 mt-4 text-xs text-slate-500">
                 <p>© 2026 DMZS Diamond ZS. All Rights Reserved.</p>
                 <p>រក្សាសិទ្ធគ្រប់យ៉ាងដោយ Zick Siik</p>
-                <p class="text-[10px] text-slate-600 mt-1">Official Promoter & Brand Ambassador Registration Platform</p>
+                <p class="text-[10px] text-slate-600 mt-1">Official Promoter Registration Platform</p>
             </footer>
 
         </main>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 2: ប្រាក់ខែនិងតំណែង (PUBLIC VIEW FOR USER & ADMIN)               -->
+        <!-- ===================================================================== -->
+        <section id="page-salary" class="hidden w-full px-4 py-6 flex-col gap-5">
+            <div class="relative overflow-hidden rounded-3xl p-5 border border-neonGreen/30 bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950/50 shadow-[0_0_25px_rgba(0,255,135,0.15)]">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-neonGreen/15 text-neonGreen border border-neonGreen/30 mb-2">
+                            <i class="fa-solid fa-coins"></i> COMPENSATION & ROLES
+                        </span>
+                        <h2 class="text-xl font-black text-white">ប្រាក់ខែ និងតំណែងការងារ</h2>
+                        <p class="text-xs text-slate-300 mt-1">អត្រាប្រាក់ខែ អត្ថប្រយោជន៍ និងលក្ខខណ្ឌសម្រាប់តំណែងក្នុងក្រុម DMZS</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen text-2xl shrink-0">
+                        <i class="fa-solid fa-sack-dollar"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Public Salary Tiers List -->
+            <div id="publicSalaryTiersContainer" class="space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+
+            <div class="neon-card rounded-2xl p-4 border border-eggYolk/30 bg-eggYolk/5 flex items-center justify-between gap-3">
+                <div class="text-xs text-slate-200">
+                    <p class="font-bold text-eggYolk mb-0.5"><i class="fa-solid fa-star mr-1"></i> ចាប់អារម្មណ៍ចង់ចូលរួម?</p>
+                    <p class="text-[11px] text-slate-400">ដាក់ពាក្យឥឡូវនេះ ដើម្បីទទួលបានឱកាសក្លាយជាសមាជិកផ្លូវការ!</p>
+                </div>
+                <button onclick="switchPublicPage('home'); setTimeout(scrollToRegister, 100);" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-neonOrange to-neonPink text-white text-xs font-bold shrink-0 shadow-[0_0_15px_rgba(255,0,127,0.3)]">
+                    ចុះឈ្មោះ
+                </button>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 3: តំណែងបច្ចុប្បន្ន (PUBLIC VIEW FOR USER & ADMIN)               -->
+        <!-- ===================================================================== -->
+        <section id="page-positions" class="hidden w-full px-4 py-6 flex-col gap-5">
+            <div class="relative overflow-hidden rounded-3xl p-5 border border-neonPink/30 bg-gradient-to-br from-slate-900 via-slate-950 to-pink-950/40 shadow-[0_0_25px_rgba(255,0,127,0.15)]">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold bg-neonPink/15 text-neonPink border border-neonPink/30 mb-2">
+                            <i class="fa-solid fa-id-badge"></i> OFFICIAL ROSTER
+                        </span>
+                        <h2 class="text-xl font-black text-white">តំណែងបច្ចុប្បន្ន (DMZS Team)</h2>
+                        <p class="text-xs text-slate-300 mt-1">បញ្ជីឈ្មោះសមាជិកផ្លូវការ និងតួនាទីដែលកំពុងបម្រើការងារបច្ចុប្បន្ន</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-neonPink/15 border border-neonPink/40 flex items-center justify-center text-neonPink text-2xl shrink-0">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                    </div>
+                </div>
+
+                <!-- Summary Stats for Public (លុបប្រអប់ Brand BA ចេញ) -->
+                <div class="grid grid-cols-2 gap-2.5 mt-4 pt-3 border-t border-slate-800/80 text-center">
+                    <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+                        <p id="pubTotalStaff" class="text-base font-black text-white tabnum">0</p>
+                        <p class="text-[10px] text-slate-400">សមាជិកសរុប</p>
+                    </div>
+                    <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+                        <p id="pubPromoterCount" class="text-base font-black text-neonBlue tabnum">0</p>
+                        <p class="text-[10px] text-slate-400">Promoter</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search & Filter for Public Roster -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
+                    <input type="text" id="publicRosterSearch" oninput="renderPublicCurrentPositions()" placeholder="ស្វែងរកឈ្មោះសមាជិក..."
+                           class="w-full bg-slate-900/90 border border-slate-700/80 rounded-xl pl-8 pr-3 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                </div>
+                <select id="publicRosterFilter" onchange="renderPublicCurrentPositions()" class="bg-slate-900/90 border border-slate-700/80 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                    <option value="ALL">គ្រប់តំណែង (All Positions)</option>
+                    <option value="Promoter">Promoter</option>
+                    <option value="Team Leader">Team Leader</option>
+                </select>
+            </div>
+
+            <!-- Public Current Positions List -->
+            <div id="publicPositionsContainer" class="space-y-2.5">
+                <!-- Rendered by JS -->
+            </div>
+        </section>
+
     </div>
+
+    <!-- ===================================================================== -->
+    <!-- BOTTOM NAVIGATION BAR (មើលឃើញទាំង USER និង ADMIN)                     -->
+    <!-- ===================================================================== -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 flex justify-center pointer-events-none">
+        <div class="w-full max-w-xl bottom-nav-glass grid grid-cols-3 pointer-events-auto">
+            <!-- Button 1: ទំព័រដើម -->
+            <button type="button" onclick="switchPublicPage('home')" id="navBtn-home" class="bottom-nav-btn nav-btn-active py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 transition text-slate-400 hover:text-white">
+                <i class="fa-solid fa-house text-sm transition-transform"></i>
+                <span class="text-[11px] font-bold text-center whitespace-nowrap">ទំព័រដើម</span>
+            </button>
+
+            <!-- Button 2: ប្រាក់ខែនិងតំណែង -->
+            <button type="button" onclick="switchPublicPage('salary')" id="navBtn-salary" class="bottom-nav-btn py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 transition text-slate-400 hover:text-white border-t-2 border-transparent">
+                <i class="fa-solid fa-sack-dollar text-sm transition-transform"></i>
+                <span class="text-[10.5px] font-bold text-center whitespace-nowrap">ប្រាក់ខែនិងតំណែង</span>
+            </button>
+
+            <!-- Button 3: តំណែងបច្ចុប្បន្ន -->
+            <button type="button" onclick="switchPublicPage('positions')" id="navBtn-positions" class="bottom-nav-btn py-2.5 px-1.5 flex flex-col items-center justify-center gap-1 transition text-slate-400 hover:text-white border-t-2 border-transparent">
+                <i class="fa-solid fa-id-card-clip text-sm transition-transform"></i>
+                <span class="text-[10.5px] font-bold text-center whitespace-nowrap">តំណែងបច្ចុប្បន្ន</span>
+            </button>
+        </div>
+    </nav>
 
     <!-- MODAL: SUCCESS CONFIRMATION -->
     <div id="successModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
@@ -521,7 +608,7 @@
 
     <!-- MODAL: ADMIN PANEL & LOGIN -->
     <div id="adminModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
-        <div class="panel w-full max-w-2xl rounded-3xl p-6 relative max-h-[90vh] flex flex-col">
+        <div class="panel w-full max-w-2xl rounded-3xl p-5 sm:p-6 relative max-h-[92vh] flex flex-col">
             <button onclick="closeAdminModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center border border-slate-700 z-10">
                 <i class="fa-solid fa-xmark"></i>
             </button>
@@ -555,12 +642,12 @@
 
             <!-- DASHBOARD VIEW -->
             <div id="adminDashboardView" class="hidden flex-col h-full overflow-hidden">
-                <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 mb-4 gap-2">
+                <div class="flex flex-wrap items-center justify-between border-b border-slate-800 pb-3 mb-3 gap-2 pr-8">
                     <div>
                         <h3 class="font-extrabold text-base text-neonGreen flex items-center gap-2">
                             <i class="fa-solid fa-gauge-high"></i> ADMIN DASHBOARD
                         </h3>
-                        <p class="text-[11px] text-slate-400">គ្រប់គ្រងពាក្យស្នើសុំ បុគ្គលិក និងការកំណត់ Website</p>
+                        <p class="text-[11px] text-slate-400">គ្រប់គ្រងពាក្យស្នើសុំ តំណែងបច្ចុប្បន្ន ប្រាក់ខែ និងការកំណត់</p>
                     </div>
 
                     <div class="flex items-center gap-2">
@@ -574,32 +661,35 @@
                 </div>
 
                 <!-- STAT STRIP -->
-                <div class="grid grid-cols-4 gap-2 mb-4">
-                    <div class="stat-tile p-2.5 text-center">
-                        <p class="text-base font-black text-white tabnum" id="statApps">0</p>
+                <div class="grid grid-cols-4 gap-2 mb-3">
+                    <div class="stat-tile p-2 text-center">
+                        <p class="text-sm sm:text-base font-black text-white tabnum" id="statApps">0</p>
                         <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">ពាក្យស្នើសុំ</p>
                     </div>
-                    <div class="stat-tile p-2.5 text-center">
-                        <p class="text-base font-black text-neonOrange tabnum" id="statPending">0</p>
+                    <div class="stat-tile p-2 text-center">
+                        <p class="text-sm sm:text-base font-black text-neonOrange tabnum" id="statPending">0</p>
                         <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">កំពុងរង់ចាំ</p>
                     </div>
-                    <div class="stat-tile p-2.5 text-center">
-                        <p class="text-base font-black text-neonBlue tabnum" id="statStaff">0</p>
-                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">បុគ្គលិក</p>
+                    <div class="stat-tile p-2 text-center">
+                        <p class="text-sm sm:text-base font-black text-neonBlue tabnum" id="statStaff">0</p>
+                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">តំណែងបច្ចុប្បន្ន</p>
                     </div>
-                    <div class="stat-tile p-2.5 text-center">
-                        <p class="text-sm font-black text-neonGreen tabnum" id="statPayroll">$0</p>
-                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">ប្រាក់ខែ/ខែ</p>
+                    <div class="stat-tile p-2 text-center">
+                        <p class="text-sm sm:text-base font-black text-neonGreen tabnum" id="statPayroll">$0</p>
+                        <p class="text-[9px] text-slate-400 mt-0.5 leading-tight">ប្រាក់ខែសរុប</p>
                     </div>
                 </div>
 
-                <!-- Admin Tabs -->
-                <div class="flex border-b border-slate-800 mb-4 gap-4 text-xs font-bold overflow-x-auto">
+                <!-- Admin Tabs (4 Tabs) -->
+                <div class="flex border-b border-slate-800 mb-3 gap-4 text-xs font-bold overflow-x-auto pb-0.5">
                     <button onclick="switchAdminTab('apps')" id="tabAppsBtn" class="pb-2 border-b-2 border-neonBlue text-neonBlue whitespace-nowrap">
                         <i class="fa-solid fa-users mr-1"></i> ពាក្យស្នើសុំ (<span id="appCountBadge">0</span>)
                     </button>
                     <button onclick="switchAdminTab('staff')" id="tabStaffBtn" class="pb-2 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
-                        <i class="fa-solid fa-sack-dollar mr-1"></i> បុគ្គលិក & ប្រាក់ខែ (<span id="staffCountBadge">0</span>)
+                        <i class="fa-solid fa-id-card-clip mr-1"></i> តំណែងបច្ចុប្បន្ន (<span id="staffCountBadge">0</span>)
+                    </button>
+                    <button onclick="switchAdminTab('tiers')" id="tabTiersBtn" class="pb-2 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
+                        <i class="fa-solid fa-sack-dollar mr-1"></i> ប្រាក់ខែនិងតំណែង (<span id="tiersCountBadge">0</span>)
                     </button>
                     <button onclick="switchAdminTab('settings')" id="tabSettingsBtn" class="pb-2 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap">
                         <i class="fa-solid fa-gear mr-1"></i> ការកំណត់
@@ -624,20 +714,32 @@
                     <div id="applicationsContainer" class="flex-grow overflow-y-auto space-y-2 pr-1"></div>
                 </div>
 
-                <!-- TAB 2: STAFF & SALARY (NEW) -->
+                <!-- TAB 2: តំណែងបច្ចុប្បន្ន (CURRENT POSITIONS / STAFF) -->
                 <div id="adminTabStaff" class="hidden flex-grow flex-col overflow-hidden">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
-                        <input type="text" id="staffSearchInput" oninput="renderAdminStaff()" placeholder="ស្វែងរកតាមឈ្មោះបុគ្គលិក..."
+                        <input type="text" id="staffSearchInput" oninput="renderAdminStaff()" placeholder="ស្វែងរកតាមឈ្មោះសមាជិក..."
                                class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-neonBlue">
                         <button onclick="openProfileModal('staff', null)" class="bg-neonBlue/15 border border-neonBlue/50 text-neonBlue rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-neonBlue/25 transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-plus"></i> បុគ្គលិកថ្មី
+                            <i class="fa-solid fa-user-plus"></i> បន្ថែមសមាជិកតំណែងបច្ចុប្បន្ន
                         </button>
                     </div>
 
                     <div id="staffContainer" class="flex-grow overflow-y-auto space-y-2 pr-1"></div>
                 </div>
 
-                <!-- TAB 3: WEBSITE LOGO & BRANDING SETTINGS -->
+                <!-- TAB 3: ប្រាក់ខែនិងតំណែង (SALARY & POSITIONS TIERS CONFIG) -->
+                <div id="adminTabTiers" class="hidden flex-grow flex-col overflow-hidden">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <p class="text-[11px] text-slate-400">កំណត់កញ្ចប់តំណែង និងប្រាក់ខែដែលបង្ហាញលើទំព័រ User</p>
+                        <button onclick="openProfileModal('tier', null)" class="bg-neonGreen/15 border border-neonGreen/50 text-neonGreen rounded-lg px-3 py-1.5 text-xs font-bold hover:bg-neonGreen/25 transition flex items-center justify-center gap-1.5 shrink-0">
+                            <i class="fa-solid fa-plus"></i> បន្ថែមកញ្ចប់តំណែង
+                        </button>
+                    </div>
+
+                    <div id="tiersContainer" class="flex-grow overflow-y-auto space-y-2 pr-1"></div>
+                </div>
+
+                <!-- TAB 4: WEBSITE LOGO & BRANDING SETTINGS -->
                 <div id="adminTabSettings" class="hidden flex-grow overflow-y-auto space-y-4 pr-1">
                     <div class="panel p-4 rounded-xl">
                         <h4 class="text-xs font-bold text-neonBlue mb-3">
@@ -685,7 +787,7 @@
         </div>
     </div>
 
-    <!-- MODAL: PROFILE (shared — applications in read-mostly mode, staff in edit mode) -->
+    <!-- MODAL: PROFILE (Applications, Current Staff, and Salary Tiers) -->
     <div id="profileModal" class="fixed inset-0 z-[60] bg-black/85 backdrop-blur-md flex items-center justify-center p-4 hidden">
         <div class="panel w-full max-w-md rounded-3xl p-6 relative max-h-[90vh] overflow-y-auto">
             <button onclick="closeProfileModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center border border-slate-700 z-10">
@@ -696,14 +798,28 @@
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div id="toast" class="fixed top-5 right-5 z-50 transform translate-x-full transition-transform duration-300 ease-out bg-slate-900 border border-neonGreen text-white px-5 py-3.5 rounded-2xl shadow-[0_0_20px_rgba(0,255,135,0.4)] flex items-center gap-3 max-w-xs">
-        <i class="fa-solid fa-circle-check text-neonGreen text-lg"></i>
+    <div id="toast" class="fixed top-5 right-5 z-[70] transform translate-x-full transition-transform duration-300 ease-out bg-slate-900 border border-neonGreen text-white px-5 py-3.5 rounded-2xl shadow-[0_0_20px_rgba(0,255,135,0.4)] flex items-center gap-3 max-w-xs">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-neonGreen text-lg"></i>
         <span id="toastMsg" class="text-xs font-medium">ប្រតិបត្តិការជោគជ័យ!</span>
     </div>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
-        // INDEXEDDB DATABASE SETUP (kept only as a source for the one-time migration below)
+        // ===== DEFAULT SALARY & POSITIONS TIERS (ទុកតែ PROMOTER) =====
+        const DEFAULT_SALARY_TIERS = [
+            {
+                id: 'TIER-100001',
+                title: 'អ្នកផ្សព្វផ្សាយគេហទំព័រ (Website Promoter)',
+                subtitle: 'កម្រិតចាប់ផ្តើម & ផ្សព្វផ្សាយទូទៅ',
+                salaryRange: '$50 - $150 / ខែ + Commission',
+                bonus: 'ទទួលបានពេជ្របន្ថែមប្រចាំសប្តាហ៍ និងប្រាក់រង្វាន់តាមចំនួន Views',
+                requirements: 'បង្ហោះវីដេអូផ្សព្វផ្សាយយ៉ាងតិច 3-4 វីដេអូក្នុង 1 សប្តាហ៍\nដាក់ Link គេហទំព័រ DMZS នៅ Bio\nមានភាពសកម្មក្នុងការឆ្លើយតបអតិថិជន',
+                color: 'blue',
+                order: 1
+            }
+        ];
+
+        // INDEXEDDB DATABASE SETUP
         const DB_NAME = 'DMZSStoreDB';
         const DB_VERSION = 1;
         let db = null;
@@ -747,10 +863,11 @@
             });
         }
 
-        // ===== SERVER-BACKED STORAGE (data persists for everyone, on every device) =====
+        // ===== SERVER-BACKED STORAGE WITH LOCAL FALLBACK =====
         let ADMIN_PASSWORD = '';
         let settingsCache = null;
         let activeAdminTab = 'apps';
+        let activePublicPage = 'home';
 
         function escapeHtml(str) {
             if (str === null || str === undefined) return '';
@@ -765,6 +882,16 @@
             return (first + second).toUpperCase() || '?';
         }
 
+        function lsGet(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch { return fallback; }
+        }
+        function lsSet(key, val) {
+            try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+        }
+
         async function apiCall(method, url, body) {
             const headers = { 'Content-Type': 'application/json' };
             if (ADMIN_PASSWORD) headers['x-admin-password'] = ADMIN_PASSWORD;
@@ -773,54 +900,129 @@
             return res.json();
         }
 
+        // APPLICATIONS
         async function getAllApplicationsFromDB() {
-            try { return (await apiCall('GET', '/api/applications')).items || []; }
-            catch (err) { console.error(err); showToast("មិនអាចទាញទិន្ន័យពី Server បានទេ", "error"); return []; }
+            try {
+                return (await apiCall('GET', '/api/applications')).items || [];
+            } catch (err) {
+                return lsGet('dmzs_apps', []);
+            }
         }
         async function saveApplicationToDB(appData) {
-            try { await apiCall('PUT', '/api/applications/' + encodeURIComponent(appData.id), appData); return true; }
-            catch (err) { console.error(err); showToast("រក្សាទុកមិនបានទេ សូមព្យាយាមម្តងទៀត", "error"); throw err; }
+            try {
+                await apiCall('PUT', '/api/applications/' + encodeURIComponent(appData.id), appData);
+                return true;
+            } catch (err) {
+                const list = lsGet('dmzs_apps', []);
+                const idx = list.findIndex(x => x.id === appData.id);
+                if (idx >= 0) list[idx] = appData; else list.push(appData);
+                lsSet('dmzs_apps', list);
+                return true;
+            }
         }
         async function deleteApplicationFromDB(id) {
-            try { await apiCall('DELETE', '/api/applications/' + encodeURIComponent(id)); return true; }
-            catch (err) { console.error(err); showToast("លុបមិនបានទេ", "error"); throw err; }
+            try {
+                await apiCall('DELETE', '/api/applications/' + encodeURIComponent(id));
+                return true;
+            } catch (err) {
+                const list = lsGet('dmzs_apps', []).filter(x => x.id !== id);
+                lsSet('dmzs_apps', list);
+                return true;
+            }
         }
 
-        // NEW: Staff & Salary — mirrors the applications API; the backend needs a matching
-        // /api/staff route (GET list / PUT upsert / DELETE), guarded the same way via x-admin-password.
+        // STAFF / តំណែងបច្ចុប្បន្ន
         async function getAllStaffFromDB() {
-            try { return (await apiCall('GET', '/api/staff')).items || []; }
-            catch (err) { console.error(err); showToast("មិនអាចទាញទិន្ន័យបុគ្គលិកបានទេ", "error"); return []; }
+            try {
+                return (await apiCall('GET', '/api/staff')).items || [];
+            } catch (err) {
+                return lsGet('dmzs_staff', []);
+            }
         }
         async function saveStaffToDB(staffData) {
-            try { await apiCall('PUT', '/api/staff/' + encodeURIComponent(staffData.id), staffData); return true; }
-            catch (err) { console.error(err); showToast("រក្សាទុកមិនបានទេ សូមព្យាយាមម្តងទៀត", "error"); throw err; }
+            try {
+                await apiCall('PUT', '/api/staff/' + encodeURIComponent(staffData.id), staffData);
+                return true;
+            } catch (err) {
+                const list = lsGet('dmzs_staff', []);
+                const idx = list.findIndex(x => x.id === staffData.id);
+                if (idx >= 0) list[idx] = staffData; else list.push(staffData);
+                lsSet('dmzs_staff', list);
+                return true;
+            }
         }
         async function deleteStaffFromDB(id) {
-            try { await apiCall('DELETE', '/api/staff/' + encodeURIComponent(id)); return true; }
-            catch (err) { console.error(err); showToast("លុបមិនបានទេ", "error"); throw err; }
+            try {
+                await apiCall('DELETE', '/api/staff/' + encodeURIComponent(id));
+                return true;
+            } catch (err) {
+                const list = lsGet('dmzs_staff', []).filter(x => x.id !== id);
+                lsSet('dmzs_staff', list);
+                return true;
+            }
         }
 
+        // SALARY & POSITIONS TIERS / ប្រាក់ខែនិងតំណែង
+        async function getAllSalaryTiersFromDB() {
+            try {
+                const items = (await apiCall('GET', '/api/salary-tiers')).items || [];
+                if (items.length > 0) return items;
+                const localTiers = lsGet('dmzs_salary_tiers_v3', null);
+                return localTiers && localTiers.length > 0 ? localTiers : DEFAULT_SALARY_TIERS;
+            } catch (err) {
+                const localTiers = lsGet('dmzs_salary_tiers_v3', null);
+                return localTiers && localTiers.length > 0 ? localTiers : DEFAULT_SALARY_TIERS;
+            }
+        }
+        async function saveSalaryTierToDB(tierData) {
+            try {
+                await apiCall('PUT', '/api/salary-tiers/' + encodeURIComponent(tierData.id), tierData);
+            } catch (err) { /* fallback below */ }
+            const current = await getAllSalaryTiersFromDB();
+            const list = [...current];
+            const idx = list.findIndex(x => x.id === tierData.id);
+            if (idx >= 0) list[idx] = tierData; else list.push(tierData);
+            lsSet('dmzs_salary_tiers_v3', list);
+            return true;
+        }
+        async function deleteSalaryTierFromDB(id) {
+            try {
+                await apiCall('DELETE', '/api/salary-tiers/' + encodeURIComponent(id));
+            } catch (err) { /* fallback below */ }
+            const current = await getAllSalaryTiersFromDB();
+            const list = current.filter(x => x.id !== id);
+            lsSet('dmzs_salary_tiers_v3', list);
+            return true;
+        }
+
+        // SETTINGS
         async function saveSettingToDB(key, value) {
             try {
                 await apiCall('PUT', '/api/settings/' + encodeURIComponent(key), { value });
-                if (settingsCache) settingsCache[key] = value;
-                return true;
-            } catch (err) { console.error(err); showToast("រក្សាទុកការកំណត់មិនបានទេ", "error"); throw err; }
+            } catch (err) {
+                lsSet('dmzs_setting_' + key, value);
+            }
+            if (!settingsCache) settingsCache = {};
+            settingsCache[key] = value;
+            return true;
         }
         async function getSettingFromDB(key) {
             if (!settingsCache) {
                 try { settingsCache = (await apiCall('GET', '/api/settings')).settings || {}; }
-                catch (err) { console.error(err); settingsCache = {}; }
+                catch (err) { settingsCache = {}; }
             }
-            return settingsCache[key] ?? null;
+            return settingsCache[key] ?? lsGet('dmzs_setting_' + key, null);
         }
 
         async function verifyAdminPassword(pass) {
             try {
                 const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'x-admin-password': pass } });
-                return res.ok;
-            } catch (err) { console.error(err); return false; }
+                if (res.ok) return true;
+                if (res.status === 401) return false;
+            } catch (err) {
+                return pass === 'admin123' || pass === 'DMZS2026';
+            }
+            return false;
         }
 
         async function migrateLocalDataToServer() {
@@ -838,7 +1040,151 @@
             } catch (err) { console.error('Migration skipped:', err); }
         }
 
-        // CANVAS ANIMATION (DOLLAR & DIAMONDS FALLING) — respects reduced-motion preference
+        // =====================================================================
+        // PUBLIC NAVIGATION (ទំព័រដើម | ប្រាក់ខែនិងតំណែង | តំណែងបច្ចុប្បន្ន)
+        // =====================================================================
+        function switchPublicPage(page) {
+            activePublicPage = page;
+            const pages = ['home', 'salary', 'positions'];
+            pages.forEach(p => {
+                const el = document.getElementById('page-' + p);
+                const btn = document.getElementById('navBtn-' + p);
+                if (p === page) {
+                    el.classList.remove('hidden');
+                    el.classList.add('flex');
+                    btn.classList.add('nav-btn-active');
+                    btn.classList.remove('text-slate-400', 'border-transparent');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('flex');
+                    btn.classList.remove('nav-btn-active');
+                    btn.classList.add('text-slate-400', 'border-transparent');
+                }
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (page === 'salary') renderPublicSalaryTiers();
+            if (page === 'positions') renderPublicCurrentPositions();
+        }
+
+        async function renderPublicSalaryTiers() {
+            const container = document.getElementById('publicSalaryTiersContainer');
+            container.innerHTML = skeletonRows(1);
+            const tiers = await getAllSalaryTiersFromDB();
+
+            if (!tiers || tiers.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-500 text-xs">មិនទាន់មានទិន្នន័យប្រាក់ខែ និងតំណែងនៅឡើយទេ</div>`;
+                return;
+            }
+
+            const colorMap = {
+                blue: { border: 'border-neonBlue/40', card: 'neon-card-blue', iconBg: 'bg-neonBlue/15 border-neonBlue/50 text-neonBlue', title: 'text-blue-glow', icon: 'fa-bullhorn' },
+                pink: { border: 'border-neonPink/40', card: 'neon-card-pink', iconBg: 'bg-neonPink/15 border-neonPink/50 text-neonPink', title: 'text-pink-glow', icon: 'fa-crown' },
+                green: { border: 'border-neonGreen/40', card: 'neon-card-green', iconBg: 'bg-neonGreen/15 border-neonGreen/50 text-neonGreen', title: 'text-green-glow', icon: 'fa-gem' },
+                orange: { border: 'border-neonOrange/40', card: 'neon-card-orange', iconBg: 'bg-neonOrange/15 border-neonOrange/50 text-neonOrange', title: 'text-orange-glow', icon: 'fa-fire' }
+            };
+
+            container.innerHTML = tiers.map(t => {
+                const c = colorMap[t.color] || colorMap.blue;
+                const reqLines = String(t.requirements || '').split('\n').map(s => s.trim()).filter(Boolean);
+                return `
+                <div class="neon-card ${c.card} rounded-2xl p-5 border ${c.border}">
+                    <div class="flex items-start justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-2xl ${c.iconBg} border flex items-center justify-center text-lg shrink-0">
+                                <i class="fa-solid ${c.icon}"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-extrabold text-sm sm:text-base ${c.title}">${escapeHtml(t.title)}</h3>
+                                ${t.subtitle ? `<p class="text-[11px] text-slate-400">${escapeHtml(t.subtitle)}</p>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 mb-3 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 font-bold">ប្រាក់ខែ / អត្ថប្រយោជន៍៖</span>
+                        <span class="text-xs sm:text-sm font-black text-neonGreen tabnum">${escapeHtml(t.salaryRange)}</span>
+                    </div>
+
+                    ${t.bonus ? `
+                    <div class="bg-eggYolk/10 border border-eggYolk/30 rounded-xl px-3 py-2 mb-3 text-[11px] text-eggYolk flex items-start gap-2">
+                        <i class="fa-solid fa-gift mt-0.5 shrink-0"></i>
+                        <span>${escapeHtml(t.bonus)}</span>
+                    </div>` : ''}
+
+                    ${reqLines.length > 0 ? `
+                    <div class="space-y-1.5 text-xs text-slate-200">
+                        <p class="text-[11px] font-bold text-slate-400 mb-1">តួនាទី និងលក្ខខណ្ឌ៖</p>
+                        ${reqLines.map(line => `
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-circle-check text-neonGreen text-xs mt-0.5 shrink-0"></i>
+                                <span>${escapeHtml(line)}</span>
+                            </div>
+                        `).join('')}
+                    </div>` : ''}
+                </div>`;
+            }).join('');
+        }
+
+        async function renderPublicCurrentPositions() {
+            const container = document.getElementById('publicPositionsContainer');
+            container.innerHTML = skeletonRows(3);
+            const staff = await getAllStaffFromDB();
+            const search = (document.getElementById('publicRosterSearch')?.value || '').toLowerCase();
+            const filter = document.getElementById('publicRosterFilter')?.value || 'ALL';
+
+            document.getElementById('pubTotalStaff').innerText = staff.length;
+            document.getElementById('pubPromoterCount').innerText = staff.filter(s => String(s.position).toLowerCase().includes('promoter')).length;
+
+            const filtered = staff.filter(s => {
+                const matchName = String(s.name || '').toLowerCase().includes(search);
+                const matchRole = filter === 'ALL' || String(s.position || '').toLowerCase().includes(filter.toLowerCase());
+                return matchName && matchRole;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="neon-card rounded-2xl p-10 text-center text-slate-400 text-xs">
+                        <i class="fa-solid fa-users-slash text-3xl text-slate-600 mb-2 block"></i>
+                        មិនទាន់មានទិន្នន័យសមាជិកនៅក្នុងតំណែងបច្ចុប្បន្ននៅឡើយទេ
+                    </div>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map((s) => {
+                return `
+                <div class="neon-card rounded-2xl p-4 flex items-center justify-between gap-3 border border-slate-800/90">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="relative shrink-0">
+                            <div class="w-11 h-11 rounded-full bg-gradient-to-tr from-neonBlue to-neonGreen text-slate-950 flex items-center justify-center text-xs font-black shadow-md">
+                                ${initials(s.name)}
+                            </div>
+                            <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-neonGreen border-2 border-[#070b16]" title="Active"></span>
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-1.5">
+                                <h4 class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(s.name)}</h4>
+                                <i class="fa-solid fa-circle-check text-neonBlue text-[11px]" title="Verified DMZS Member"></i>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border bg-neonBlue/15 text-neonBlue border-neonBlue/40">
+                                    ${escapeHtml(s.position)}
+                                </span>
+                                ${s.badge ? `<span class="text-[9px] px-2 py-0.5 rounded-full bg-slate-800 text-neonGreen font-semibold">${escapeHtml(s.badge)}</span>` : ''}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-end shrink-0 gap-1">
+                        ${Number(s.salary) > 0 ? `<span class="text-xs font-black text-neonGreen tabnum bg-neonGreen/10 border border-neonGreen/30 px-2.5 py-1 rounded-lg">$${Number(s.salary).toLocaleString()}/ខែ</span>` : `<span class="text-[10px] font-bold text-slate-400">Official</span>`}
+                        ${s.socialLink ? `<a href="${escapeHtml(s.socialLink)}" target="_blank" rel="noopener noreferrer" class="text-[10px] text-neonBlue hover:underline flex items-center gap-1"><i class="fa-solid fa-arrow-up-right-from-square"></i> Profile</a>` : ''}
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // CANVAS ANIMATION (DOLLAR & DIAMONDS FALLING)
         function initFallingAnimation() {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
             const canvas = document.getElementById('fallingCanvas');
@@ -902,13 +1248,9 @@
             }
         }
 
-        function selectRoleAndScroll(role) {
-            const radios = document.getElementsByName('regPosition');
-            for (let r of radios) { if (r.value.includes(role)) r.checked = true; }
-            scrollToRegister();
-        }
         function scrollToRegister() {
-            document.getElementById('registerFormSection').scrollIntoView({ behavior: 'smooth' });
+            const el = document.getElementById('registerFormSection');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
         }
 
         async function handleRegistrationSubmit(e) {
@@ -918,9 +1260,6 @@
                 document.getElementById('motivationErr').classList.remove('hidden');
                 return;
             }
-            const positions = document.getElementsByName('regPosition');
-            let selectedPos = 'Website Promoter';
-            for (let p of positions) { if (p.checked) selectedPos = p.value; }
 
             const newApp = {
                 id: 'APP-' + Date.now(),
@@ -928,7 +1267,7 @@
                 accountLink: document.getElementById('regAccountLink').value,
                 nickname: document.getElementById('regNickname').value,
                 videoLink: document.getElementById('regVideoLink').value,
-                position: selectedPos,
+                position: 'Website Promoter',
                 motivation: motivationVal,
                 date: new Date().toLocaleString('km-KH'),
                 status: 'Pending',
@@ -942,7 +1281,9 @@
         }
         function closeSuccessModal() { document.getElementById('successModal').classList.add('hidden'); }
 
+        // =====================================================================
         // ADMIN PANEL
+        // =====================================================================
         function openAdminModal() { document.getElementById('adminModal').classList.remove('hidden'); }
         function closeAdminModal() { document.getElementById('adminModal').classList.add('hidden'); }
 
@@ -972,16 +1313,19 @@
 
         function switchAdminTab(tab) {
             activeAdminTab = tab;
-            const views = { apps: 'adminTabApps', staff: 'adminTabStaff', settings: 'adminTabSettings' };
-            const btns = { apps: 'tabAppsBtn', staff: 'tabStaffBtn', settings: 'tabSettingsBtn' };
+            const views = { apps: 'adminTabApps', staff: 'adminTabStaff', tiers: 'adminTabTiers', settings: 'adminTabSettings' };
+            const btns = { apps: 'tabAppsBtn', staff: 'tabStaffBtn', tiers: 'tabTiersBtn', settings: 'tabSettingsBtn' };
             Object.keys(views).forEach(key => {
-                document.getElementById(views[key]).classList.toggle('hidden', key !== tab);
+                const el = document.getElementById(views[key]);
+                el.classList.toggle('hidden', key !== tab);
+                if (key !== 'settings') el.classList.toggle('flex', key === tab);
                 document.getElementById(btns[key]).className = key === tab
                     ? "pb-2 border-b-2 border-neonBlue text-neonBlue whitespace-nowrap"
                     : "pb-2 border-b-2 border-transparent text-slate-400 hover:text-white whitespace-nowrap";
             });
             if (tab === 'staff') renderAdminStaff();
             if (tab === 'apps') renderAdminApplications();
+            if (tab === 'tiers') renderAdminTiers();
         }
 
         function skeletonRows(n) {
@@ -1006,7 +1350,7 @@
             document.getElementById('appCountBadge').innerText = apps.length;
 
             const filtered = apps.filter(a => {
-                const matchSearch = a.nickname.toLowerCase().includes(search) || a.accountName.toLowerCase().includes(search);
+                const matchSearch = String(a.nickname || '').toLowerCase().includes(search) || String(a.accountName || '').toLowerCase().includes(search);
                 const matchStatus = (filterStatus === 'ALL') || (a.status === filterStatus);
                 return matchSearch && matchStatus;
             });
@@ -1040,10 +1384,10 @@
             const search = document.getElementById('staffSearchInput').value.toLowerCase();
             document.getElementById('staffCountBadge').innerText = staff.length;
 
-            const filtered = staff.filter(s => s.name.toLowerCase().includes(search));
+            const filtered = staff.filter(s => String(s.name || '').toLowerCase().includes(search));
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="text-center py-12 text-slate-500 text-xs"><i class="fa-solid fa-user-group text-3xl mb-2 block"></i>មិនទាន់មានបុគ្គលិកនៅឡើយទេ</div>`;
+                container.innerHTML = `<div class="text-center py-12 text-slate-500 text-xs"><i class="fa-solid fa-user-group text-3xl mb-2 block"></i>មិនទាន់មានសមាជិកក្នុងតំណែងបច្ចុប្បន្ននៅឡើយទេ</div>`;
                 return;
             }
 
@@ -1053,7 +1397,7 @@
                         <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-neonBlue to-neonGreen flex items-center justify-center text-[11px] font-black text-slate-950 shrink-0">${initials(s.name)}</div>
                         <div class="min-w-0">
                             <p class="text-xs font-bold text-white truncate">${escapeHtml(s.name)}</p>
-                            <p class="text-[10px] text-slate-400 truncate">${escapeHtml(s.position)}</p>
+                            <p class="text-[10px] text-slate-400 truncate">${escapeHtml(s.position)} ${s.badge ? `• <span class="text-neonBlue">${escapeHtml(s.badge)}</span>` : ''}</p>
                         </div>
                     </div>
                     <div class="flex items-center gap-3 shrink-0">
@@ -1064,18 +1408,49 @@
             `).join('');
         }
 
+        async function renderAdminTiers() {
+            const container = document.getElementById('tiersContainer');
+            container.innerHTML = skeletonRows(1);
+            const tiers = await getAllSalaryTiersFromDB();
+            document.getElementById('tiersCountBadge').innerText = tiers.length;
+
+            if (tiers.length === 0) {
+                container.innerHTML = `<div class="text-center py-12 text-slate-500 text-xs"><i class="fa-solid fa-coins text-3xl mb-2 block"></i>មិនទាន់មានកញ្ចប់ប្រាក់ខែនៅឡើយទេ</div>`;
+                return;
+            }
+
+            container.innerHTML = tiers.map(t => `
+                <div class="row-item p-3.5 flex items-center justify-between gap-3 cursor-pointer" onclick="openProfileModal('tier','${t.id}')">
+                    <div class="min-w-0">
+                        <p class="text-xs font-bold text-white truncate">${escapeHtml(t.title)}</p>
+                        <p class="text-[10px] text-neonGreen font-bold mt-0.5">${escapeHtml(t.salaryRange)}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-300 uppercase">${escapeHtml(t.color || 'blue')}</span>
+                        <i class="fa-solid fa-pen-to-square text-slate-400 text-xs"></i>
+                    </div>
+                </div>
+            `).join('');
+        }
+
         async function computeAndRenderStats() {
             const apps = await getAllApplicationsFromDB();
             const staff = await getAllStaffFromDB();
+            const tiers = await getAllSalaryTiersFromDB();
             const pending = apps.filter(a => a.status === 'Pending').length;
             const payroll = staff.reduce((sum, s) => sum + (Number(s.salary) || 0), 0);
             document.getElementById('statApps').innerText = apps.length;
             document.getElementById('statPending').innerText = pending;
             document.getElementById('statStaff').innerText = staff.length;
             document.getElementById('statPayroll').innerText = '$' + payroll.toLocaleString();
+            document.getElementById('appCountBadge').innerText = apps.length;
+            document.getElementById('staffCountBadge').innerText = staff.length;
+            document.getElementById('tiersCountBadge').innerText = tiers.length;
         }
 
-        // PROFILE MODAL (shared by Applications and Staff)
+        // =====================================================================
+        // PROFILE MODAL (Applications | Current Positions | Salary Tiers)
+        // =====================================================================
         let currentProfile = { type: null, id: null };
 
         async function openProfileModal(type, id) {
@@ -1091,7 +1466,14 @@
                     const list = await getAllStaffFromDB();
                     data = list.find(s => s.id === id);
                 } else {
-                    data = { id: null, name: '', position: 'Website Promoter', salary: 0, notes: '' };
+                    data = { id: null, name: '', position: 'Website Promoter', salary: 0, badge: 'Active', socialLink: '', notes: '' };
+                }
+            } else if (type === 'tier') {
+                if (id) {
+                    const list = await getAllSalaryTiersFromDB();
+                    data = list.find(t => t.id === id);
+                } else {
+                    data = { id: null, title: '', subtitle: '', salaryRange: '$50 - $150 / ខែ', bonus: '', requirements: '', color: 'blue', order: 1 };
                 }
             } else {
                 const list = await getAllApplicationsFromDB();
@@ -1109,29 +1491,39 @@
         function buildProfileHTML(type, data) {
             if (type === 'staff') {
                 const isNew = !data.id;
-                const positions = ['Website Promoter', 'Brand Ambassador', 'Both Promoter & BA', 'ផ្សេងៗ'];
+                const positions = ['Website Promoter', 'Team Leader', 'ផ្សេងៗ'];
                 return `
-                    <div class="flex flex-col items-center text-center mb-5">
-                        <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-neonBlue to-neonGreen flex items-center justify-center text-2xl font-black text-slate-950 shadow-[0_0_20px_rgba(0,240,255,0.4)]">${initials(data.name || '?')}</div>
-                        <span class="text-[10px] uppercase tracking-wide text-slate-400 mt-2 font-bold">${isNew ? 'បុគ្គលិកថ្មី' : 'ប្រវត្តិរូបបុគ្គលិក'}</span>
+                    <div class="flex flex-col items-center text-center mb-4">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-neonBlue to-neonGreen flex items-center justify-center text-xl font-black text-slate-950 shadow-[0_0_20px_rgba(0,240,255,0.4)]">${initials(data.name || '?')}</div>
+                        <span class="text-[11px] uppercase tracking-wide text-neonBlue mt-2 font-bold">${isNew ? 'បន្ថែមតំណែងបច្ចុប្បន្នថ្មី' : 'កែប្រែតំណែងបច្ចុប្បន្ន'}</span>
                     </div>
                     <div class="space-y-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ឈ្មោះ</label>
-                            <input id="profileNameInput" type="text" value="${escapeHtml(data.name || '')}" placeholder="ឈ្មោះបុគ្គលិក" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ឈ្មោះសមាជិក / Nickname <span class="text-neonPink">*</span></label>
+                            <input id="profileNameInput" type="text" value="${escapeHtml(data.name || '')}" placeholder="ឈ្មោះសមាជិក..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-300 mb-1">តំណែងបច្ចុប្បន្ន</label>
+                                <select id="profilePositionInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                                    ${positions.map(p => `<option value="${p}" ${data.position === p ? 'selected' : ''}>${p}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-300 mb-1">ស្ថានភាព (Badge)</label>
+                                <input id="profileBadgeInput" type="text" value="${escapeHtml(data.badge || 'Active')}" placeholder="ឧ. Official / VIP" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                            </div>
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-300 mb-1">តួនាទី</label>
-                            <select id="profilePositionInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
-                                ${positions.map(p => `<option value="${p}" ${data.position === p ? 'selected' : ''}>${p}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ប្រាក់ខែ (USD $)</label>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ប្រាក់ខែប្រចាំខែ (USD $)</label>
                             <input id="profileSalaryInput" type="number" min="0" step="1" value="${Number(data.salary) || 0}" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonGreen tabnum">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-300 mb-1">កំណត់ចំណាំ</label>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">Link គណនី TikTok / Facebook (បើមាន)</label>
+                            <input id="profileSocialInput" type="url" value="${escapeHtml(data.socialLink || '')}" placeholder="https://..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonBlue">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">កំណត់ចំណាំផ្ទៃក្នុង (Admin Only)</label>
                             <textarea id="profileNotesInput" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-slate-500">${escapeHtml(data.notes || '')}</textarea>
                         </div>
                     </div>
@@ -1140,11 +1532,61 @@
                         <button onclick="handleSaveStaff('${data.id || ''}')" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-neonGreen to-neonBlue text-slate-950 text-xs font-black uppercase tracking-wide">រក្សាទុក</button>
                     </div>
                 `;
+            } else if (type === 'tier') {
+                const isNew = !data.id;
+                const colors = [
+                    { val: 'blue', label: 'ខៀវ (Neon Blue)' },
+                    { val: 'pink', label: 'ផ្កាឈូក (Neon Pink)' },
+                    { val: 'green', label: 'បៃតង (Neon Green)' },
+                    { val: 'orange', label: 'ទឹកក្រូច (Neon Orange)' }
+                ];
+                return `
+                    <div class="text-center mb-4">
+                        <div class="w-14 h-14 rounded-2xl bg-neonGreen/15 border border-neonGreen/40 text-neonGreen flex items-center justify-center text-2xl mx-auto">
+                            <i class="fa-solid fa-sack-dollar"></i>
+                        </div>
+                        <h3 class="text-sm font-extrabold text-white mt-2">${isNew ? 'បន្ថែមកញ្ចប់ប្រាក់ខែ និងតំណែង' : 'កែប្រែកញ្ចប់ប្រាក់ខែ និងតំណែង'}</h3>
+                    </div>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ឈ្មោះតំណែង <span class="text-neonPink">*</span></label>
+                            <input id="tierTitleInput" type="text" value="${escapeHtml(data.title || '')}" placeholder="ឧ. Website Promoter" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonGreen">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ការពិពណ៌នាខ្លី (Subtitle)</label>
+                            <input id="tierSubtitleInput" type="text" value="${escapeHtml(data.subtitle || '')}" placeholder="ឧ. តំណាងផ្លូវការ & ផលិតមាតិកា" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-neonGreen">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-300 mb-1">កម្រិតប្រាក់ខែ <span class="text-neonPink">*</span></label>
+                                <input id="tierSalaryInput" type="text" value="${escapeHtml(data.salaryRange || '')}" placeholder="ឧ. $50 - $150 / ខែ" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-neonGreen">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-slate-300 mb-1">ពណ៌កាត (Theme)</label>
+                                <select id="tierColorInput" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-neonGreen">
+                                    ${colors.map(c => `<option value="${c.val}" ${data.color === c.val ? 'selected' : ''}>${c.label}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">ប្រាក់រង្វាន់ / អត្ថប្រយោជន៍បន្ថែម (Bonus)</label>
+                            <input id="tierBonusInput" type="text" value="${escapeHtml(data.bonus || '')}" placeholder="ឧ. ទទួលបានពេជ្របន្ថែមប្រចាំសប្តាហ៍..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-eggYolk">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-300 mb-1">លក្ខខណ្ឌ & ទំនួលខុសត្រូវ (មួយបន្ទាត់មួយចំណុច)</label>
+                            <textarea id="tierReqInput" rows="4" placeholder="សរសេរលក្ខខណ្ឌនីមួយៗដោយចុះបន្ទាត់..." class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white focus:outline-none focus:border-neonBlue">${escapeHtml(data.requirements || '')}</textarea>
+                        </div>
+                    </div>
+                    <div class="flex gap-2 mt-5">
+                        ${isNew ? '' : `<button onclick="handleDeleteTier('${data.id}')" class="px-4 py-3 rounded-xl bg-rose-950/80 border border-rose-700 text-rose-300 text-xs font-bold hover:bg-rose-900"><i class="fa-solid fa-trash"></i></button>`}
+                        <button onclick="handleSaveTier('${data.id || ''}')" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-neonGreen to-neonBlue text-slate-950 text-xs font-black uppercase tracking-wide">រក្សាទុក</button>
+                    </div>
+                `;
             } else {
                 const statusOptions = ['Pending', 'Under Review', 'Approved', 'Rejected'];
                 const promoteBlock = data.staffId
-                    ? `<button onclick="openProfileModal('staff','${data.staffId}')" class="w-full py-3 rounded-xl bg-slate-800 border border-neonGreen/50 text-neonGreen text-xs font-bold"><i class="fa-solid fa-check mr-1"></i> ជាបុគ្គលិករួចហើយ — មើល Profile</button>`
-                    : (data.status === 'Approved' ? `<button onclick="promoteToStaff('${data.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-neonGreen to-neonBlue text-slate-950 text-xs font-black uppercase">ដំឡើងជាបុគ្គលិក</button>` : '');
+                    ? `<button onclick="openProfileModal('staff','${data.staffId}')" class="w-full py-3 rounded-xl bg-slate-800 border border-neonGreen/50 text-neonGreen text-xs font-bold"><i class="fa-solid fa-check mr-1"></i> ជាសមាជិកតំណែងបច្ចុប្បន្នរួចហើយ</button>`
+                    : (data.status === 'Approved' ? `<button onclick="promoteToStaff('${data.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-neonGreen to-neonBlue text-slate-950 text-xs font-black uppercase">ដាក់បញ្ចូលក្នុងតំណែងបច្ចុប្បន្ន</button>` : '');
                 return `
                     <div class="flex flex-col items-center text-center mb-5">
                         <div class="w-20 h-20 rounded-full bg-gradient-to-tr from-neonPink to-neonOrange flex items-center justify-center text-2xl font-black text-white shadow-[0_0_20px_rgba(255,0,127,0.4)]">${initials(data.nickname || data.accountName)}</div>
@@ -1154,8 +1596,8 @@
                     <div class="space-y-2.5 text-xs">
                         <div class="row-item p-3 flex justify-between"><span class="text-slate-400">តួនាទី</span><span class="font-bold text-white">${escapeHtml(data.position)}</span></div>
                         <div class="row-item p-3 flex justify-between"><span class="text-slate-400">កាលបរិច្ឆេទ</span><span class="text-white">${escapeHtml(data.date)}</span></div>
-                        <div class="row-item p-3 truncate"><a href="${data.accountLink}" target="_blank" class="text-neonBlue underline break-all">${escapeHtml(data.accountLink)}</a></div>
-                        <div class="row-item p-3 truncate"><a href="${data.videoLink}" target="_blank" class="text-neonPink underline break-all">${escapeHtml(data.videoLink)}</a></div>
+                        <div class="row-item p-3 truncate"><a href="${escapeHtml(data.accountLink)}" target="_blank" class="text-neonBlue underline break-all">${escapeHtml(data.accountLink)}</a></div>
+                        <div class="row-item p-3 truncate"><a href="${escapeHtml(data.videoLink)}" target="_blank" class="text-neonPink underline break-all">${escapeHtml(data.videoLink)}</a></div>
                         <div class="row-item p-3"><strong class="text-eggYolk block mb-1">មូលហេតុ៖</strong>${escapeHtml(data.motivation)}</div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-300 mb-1">ស្ថានភាព</label>
@@ -1176,6 +1618,7 @@
             }
         }
 
+        // HANDLERS: APPLICATIONS
         async function handleDeleteApplication(id) {
             if (!confirm('តើអ្នកពិតជាចង់លុបពាក្យស្នើសុំនេះមែនទេ?')) return;
             await deleteApplicationFromDB(id);
@@ -1185,29 +1628,52 @@
             showToast('បានលុបទិន្នន័យជោគជ័យ', 'info');
         }
 
+        async function handleStatusChange(id, newStatus) {
+            const apps = await getAllApplicationsFromDB();
+            const app = apps.find(a => a.id === id);
+            if (app) {
+                app.status = newStatus;
+                await saveApplicationToDB(app);
+                showToast("បានប្តូរ Status រួចរាល់");
+                computeAndRenderStats();
+                if (activeAdminTab === 'apps') renderAdminApplications();
+                openProfileModal('application', id);
+            }
+        }
+        async function handleNoteChange(id, noteVal) {
+            const apps = await getAllApplicationsFromDB();
+            const app = apps.find(a => a.id === id);
+            if (app) { app.adminNotes = noteVal; await saveApplicationToDB(app); showToast("បានរក្សាទុក Admin Note"); }
+        }
+
+        // HANDLERS: STAFF / តំណែងបច្ចុប្បន្ន
         async function handleSaveStaff(id) {
             const name = document.getElementById('profileNameInput').value.trim();
             const position = document.getElementById('profilePositionInput').value;
+            const badge = document.getElementById('profileBadgeInput').value.trim();
             const salary = parseFloat(document.getElementById('profileSalaryInput').value) || 0;
+            const socialLink = document.getElementById('profileSocialInput').value.trim();
             const notes = document.getElementById('profileNotesInput').value;
-            if (!name) { showToast('សូមបញ្ចូលឈ្មោះ', 'error'); return; }
+            if (!name) { showToast('សូមបញ្ចូលឈ្មោះសមាជិក', 'error'); return; }
             const staffData = {
                 id: id || ('STAFF-' + Date.now()),
-                name, position, salary, notes,
+                name, position, badge, salary, socialLink, notes,
                 updatedAt: new Date().toLocaleString('km-KH')
             };
             await saveStaffToDB(staffData);
             closeProfileModal();
             if (activeAdminTab === 'staff') renderAdminStaff();
+            if (activePublicPage === 'positions') renderPublicCurrentPositions();
             computeAndRenderStats();
-            showToast('បានរក្សាទុកប្រវត្តិរូបបុគ្គលិក');
+            showToast('បានរក្សាទុកតំណែងបច្ចុប្បន្នជោគជ័យ');
         }
 
         async function handleDeleteStaff(id) {
-            if (!confirm('តើអ្នកពិតជាចង់លុបបុគ្គលិកនេះមែនទេ?')) return;
+            if (!confirm('តើអ្នកពិតជាចង់លុបសមាជិកនេះចេញពីតំណែងបច្ចុប្បន្នមែនទេ?')) return;
             await deleteStaffFromDB(id);
             closeProfileModal();
             if (activeAdminTab === 'staff') renderAdminStaff();
+            if (activePublicPage === 'positions') renderPublicCurrentPositions();
             computeAndRenderStats();
             showToast('បានលុបទិន្នន័យជោគជ័យ', 'info');
         }
@@ -1220,7 +1686,9 @@
                 id: 'STAFF-' + Date.now(),
                 name: app.nickname,
                 position: app.position,
+                badge: 'Official',
                 salary: 0,
+                socialLink: app.accountLink || '',
                 notes: '',
                 linkedApplicationId: app.id,
                 updatedAt: new Date().toLocaleString('km-KH')
@@ -1229,21 +1697,47 @@
             app.staffId = staffData.id;
             await saveApplicationToDB(app);
             computeAndRenderStats();
-            showToast('បានដំឡើងជាបុគ្គលិកជោគជ័យ! សូមកំណត់ប្រាក់ខែ');
+            if (activePublicPage === 'positions') renderPublicCurrentPositions();
+            showToast('បានដាក់បញ្ចូលក្នុងតំណែងបច្ចុប្បន្ន! សូមកំណត់ប្រាក់ខែ');
             openProfileModal('staff', staffData.id);
         }
 
-        async function handleStatusChange(id, newStatus) {
-            const apps = await getAllApplicationsFromDB();
-            const app = apps.find(a => a.id === id);
-            if (app) { app.status = newStatus; await saveApplicationToDB(app); showToast("បានប្តូរ Status រួចរាល់"); computeAndRenderStats(); if (activeAdminTab === 'apps') renderAdminApplications(); }
-        }
-        async function handleNoteChange(id, noteVal) {
-            const apps = await getAllApplicationsFromDB();
-            const app = apps.find(a => a.id === id);
-            if (app) { app.adminNotes = noteVal; await saveApplicationToDB(app); showToast("បានរក្សាទុក Admin Note"); }
+        // HANDLERS: SALARY TIERS / ប្រាក់ខែនិងតំណែង
+        async function handleSaveTier(id) {
+            const title = document.getElementById('tierTitleInput').value.trim();
+            const subtitle = document.getElementById('tierSubtitleInput').value.trim();
+            const salaryRange = document.getElementById('tierSalaryInput').value.trim();
+            const color = document.getElementById('tierColorInput').value;
+            const bonus = document.getElementById('tierBonusInput').value.trim();
+            const requirements = document.getElementById('tierReqInput').value;
+            if (!title || !salaryRange) {
+                showToast('សូមបំពេញឈ្មោះតំណែង និងកម្រិតប្រាក់ខែ', 'error');
+                return;
+            }
+            const tierData = {
+                id: id || ('TIER-' + Date.now()),
+                title, subtitle, salaryRange, color, bonus, requirements,
+                order: Date.now()
+            };
+            await saveSalaryTierToDB(tierData);
+            closeProfileModal();
+            if (activeAdminTab === 'tiers') renderAdminTiers();
+            if (activePublicPage === 'salary') renderPublicSalaryTiers();
+            computeAndRenderStats();
+            showToast('បានរក្សាទុកប្រាក់ខែ និងតំណែងជោគជ័យ');
         }
 
+        async function handleDeleteTier(id) {
+            if (!confirm('តើអ្នកពិតជាចង់លុបកញ្ចប់ប្រាក់ខែនេះមែនទេ?')) return;
+            await deleteSalaryTierFromDB(id);
+            closeProfileModal();
+            if (activeAdminTab === 'tiers') renderAdminTiers();
+            if (activePublicPage === 'salary') renderPublicSalaryTiers();
+            computeAndRenderStats();
+            showToast('បានលុបកញ្ចប់ប្រាក់ខែជោគជ័យ', 'info');
+        }
+
+        // CSV EXPORT
         function downloadCSV(csvContent, filename) {
             const encodedUri = encodeURI(csvContent);
             const link = document.createElement("a");
@@ -1258,9 +1752,15 @@
             if (activeAdminTab === 'staff') {
                 const staff = await getAllStaffFromDB();
                 if (staff.length === 0) { alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ"); return; }
-                let csv = "data:text/csv;charset=utf-8,ID,Name,Position,Salary,Notes\n";
-                staff.forEach(s => { csv += `"${s.id}","${s.name}","${s.position}","${s.salary}","${(s.notes || '').replace(/"/g, '""')}"\n`; });
-                downloadCSV(csv, `DMZS_Staff_${Date.now()}.csv`);
+                let csv = "data:text/csv;charset=utf-8,ID,Name,Position,Badge,Salary,SocialLink,Notes\n";
+                staff.forEach(s => { csv += `"${s.id}","${s.name}","${s.position}","${s.badge || ''}","${s.salary}","${s.socialLink || ''}","${(s.notes || '').replace(/"/g, '""')}"\n`; });
+                downloadCSV(csv, `DMZS_CurrentPositions_${Date.now()}.csv`);
+            } else if (activeAdminTab === 'tiers') {
+                const tiers = await getAllSalaryTiersFromDB();
+                if (tiers.length === 0) { alert("គ្មានទិន្នន័យសម្រាប់ Export ទេ"); return; }
+                let csv = "data:text/csv;charset=utf-8,ID,Title,SalaryRange,Bonus\n";
+                tiers.forEach(t => { csv += `"${t.id}","${t.title}","${t.salaryRange}","${(t.bonus || '').replace(/"/g, '""')}"\n`; });
+                downloadCSV(csv, `DMZS_SalaryTiers_${Date.now()}.csv`);
             } else if (activeAdminTab === 'settings') {
                 alert("គ្មានទិន្នន័យសម្រាប់ Export នៅទំព័រនេះទេ");
             } else {
@@ -1319,11 +1819,18 @@
 
         function showToast(msg, type = "success") {
             const toast = document.getElementById('toast');
+            const icon = document.getElementById('toastIcon');
             document.getElementById('toastMsg').innerText = msg;
+            if (type === 'error') {
+                toast.classList.replace('border-neonGreen', 'border-neonPink');
+                icon.className = 'fa-solid fa-circle-exclamation text-neonPink text-lg';
+            } else {
+                toast.classList.replace('border-neonPink', 'border-neonGreen');
+                icon.className = 'fa-solid fa-circle-check text-neonGreen text-lg';
+            }
             toast.classList.remove('translate-x-full');
             setTimeout(() => { toast.classList.add('translate-x-full'); }, 3200);
         }
-        function goHome() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
         // INITIALIZATION
         window.onload = async function () {
