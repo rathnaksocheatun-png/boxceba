@@ -32,7 +32,7 @@ const esc = (v, max = 2000) =>
     .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const safeUrl = (v) => (/^https?:\/\//i.test(String(v || '').trim()) ? esc(String(v).trim(), 500) : '');
 const STATUSES = ['Pending', 'Under Review', 'Approved', 'Rejected'];
-const ID_RE = /^APP-\d{6,20}$/;
+const ID_RE = /^(APP|STAFF|TIER)-\d{6,20}$/;
 const SETTING_KEYS = ['customLogo', 'telegramLink', 'facebookLink'];
 
 const wrap = (fn) => (req, res) => fn(req, res).catch((e) => {
@@ -52,7 +52,7 @@ app.post('/api/admin/login', (req, res) => {
   res.status(401).json({ error: 'unauthorized' });
 });
 
-// Admin: list all applications (oldest first, same order as before)
+// Admin: list all applications
 app.get('/api/applications', requireAdmin, wrap(async (req, res) => {
   const items = await (await getDb()).collection('applications').find({}, { projection: { _id: 0 } }).sort({ id: 1 }).toArray();
   res.json({ items });
@@ -71,6 +71,7 @@ app.put('/api/applications/:id', wrap(async (req, res) => {
     const set = {};
     if (STATUSES.includes(b.status)) set.status = b.status;
     if (typeof b.adminNotes === 'string') set.adminNotes = esc(b.adminNotes, 1000);
+    if (typeof b.staffId === 'string' || b.staffId === null) set.staffId = b.staffId ? esc(b.staffId, 100) : null;
     if (Object.keys(set).length) await col.updateOne({ id }, { $set: set });
     return res.json({ ok: true });
   }
@@ -87,6 +88,7 @@ app.put('/api/applications/:id', wrap(async (req, res) => {
     date: esc(b.date || new Date().toLocaleString('en-GB'), 100),
     status: admin && STATUSES.includes(b.status) ? b.status : 'Pending',
     adminNotes: admin ? esc(b.adminNotes, 1000) : '',
+    staffId: null
   });
   res.json({ ok: true });
 }));
@@ -96,7 +98,71 @@ app.delete('/api/applications/:id', requireAdmin, wrap(async (req, res) => {
   res.json({ ok: true });
 }));
 
-// Settings: public read (logo + social links are shown to everyone), admin write
+/* ---------- STAFF / CURRENT POSITIONS (Public Read, Admin Write) ---------- */
+app.get('/api/staff', wrap(async (req, res) => {
+  const items = await (await getDb()).collection('staff').find({}, { projection: { _id: 0 } }).sort({ id: 1 }).toArray();
+  // ប្រសិនបើមិនមែន Admin លាក់ admin notes
+  if (!isAdmin(req)) {
+    const publicItems = items.map(({ notes, ...rest }) => rest);
+    return res.json({ items: publicItems });
+  }
+  res.json({ items });
+}));
+
+app.put('/api/staff/:id', requireAdmin, wrap(async (req, res) => {
+  const id = req.params.id;
+  if (!ID_RE.test(id)) return res.status(400).json({ error: 'bad_id' });
+  const b = req.body || {};
+  const doc = {
+    id,
+    name: esc(b.name, 150),
+    position: esc(b.position, 100),
+    salary: Math.max(0, Number(b.salary) || 0),
+    badge: esc(b.badge || 'Active', 50),
+    socialLink: safeUrl(b.socialLink),
+    notes: esc(b.notes, 1000),
+    linkedApplicationId: b.linkedApplicationId ? esc(b.linkedApplicationId, 100) : null,
+    updatedAt: esc(b.updatedAt || new Date().toLocaleString('en-GB'), 100)
+  };
+  await (await getDb()).collection('staff').updateOne({ id }, { $set: doc }, { upsert: true });
+  res.json({ ok: true });
+}));
+
+app.delete('/api/staff/:id', requireAdmin, wrap(async (req, res) => {
+  await (await getDb()).collection('staff').deleteOne({ id: req.params.id });
+  res.json({ ok: true });
+}));
+
+/* ---------- SALARY & POSITIONS TIERS (Public Read, Admin Write) ---------- */
+app.get('/api/salary-tiers', wrap(async (req, res) => {
+  const items = await (await getDb()).collection('salary_tiers').find({}, { projection: { _id: 0 } }).sort({ order: 1, id: 1 }).toArray();
+  res.json({ items });
+}));
+
+app.put('/api/salary-tiers/:id', requireAdmin, wrap(async (req, res) => {
+  const id = req.params.id;
+  if (!ID_RE.test(id)) return res.status(400).json({ error: 'bad_id' });
+  const b = req.body || {};
+  const doc = {
+    id,
+    title: esc(b.title, 150),
+    subtitle: esc(b.subtitle, 150),
+    salaryRange: esc(b.salaryRange, 100),
+    bonus: esc(b.bonus, 200),
+    requirements: esc(b.requirements, 1500),
+    color: ['blue', 'pink', 'green', 'orange'].includes(b.color) ? b.color : 'blue',
+    order: Number(b.order) || 0
+  };
+  await (await getDb()).collection('salary_tiers').updateOne({ id }, { $set: doc }, { upsert: true });
+  res.json({ ok: true });
+}));
+
+app.delete('/api/salary-tiers/:id', requireAdmin, wrap(async (req, res) => {
+  await (await getDb()).collection('salary_tiers').deleteOne({ id: req.params.id });
+  res.json({ ok: true });
+}));
+
+/* ---------- SETTINGS ---------- */
 app.get('/api/settings', wrap(async (req, res) => {
   const rows = await (await getDb()).collection('settings').find({}).toArray();
   const settings = {};
