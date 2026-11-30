@@ -1041,16 +1041,6 @@
             return (first + second).toUpperCase() || '?';
         }
 
-        function lsGet(key, fallback) {
-            try {
-                const raw = localStorage.getItem(key);
-                return raw ? JSON.parse(raw) : fallback;
-            } catch { return fallback; }
-        }
-        function lsSet(key, val) {
-            try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
-        }
-
         async function apiCall(method, url, body) {
             const headers = { 'Content-Type': 'application/json' };
             if (ADMIN_PASSWORD) headers['x-admin-password'] = ADMIN_PASSWORD;
@@ -1059,12 +1049,16 @@
             return res.json();
         }
 
-        // APPLICATIONS
+        // APPLICATIONS — no local fallback: if the server call fails, say so instead of
+        // quietly saving only to this one browser (that silent fallback was why data looked
+        // like it "disappeared" or reverted when opened elsewhere).
         async function getAllApplicationsFromDB() {
             try {
                 return (await apiCall('GET', '/api/applications')).items || [];
             } catch (err) {
-                return lsGet('dmzs_apps', []);
+                console.error(err);
+                showToast("មិនអាចទាញទិន្ន័យពី Server បានទេ — សូមពិនិត្យការតភ្ជាប់", "error");
+                return [];
             }
         }
         async function saveApplicationToDB(appData) {
@@ -1072,11 +1066,9 @@
                 await apiCall('PUT', '/api/applications/' + encodeURIComponent(appData.id), appData);
                 return true;
             } catch (err) {
-                const list = lsGet('dmzs_apps', []);
-                const idx = list.findIndex(x => x.id === appData.id);
-                if (idx >= 0) list[idx] = appData; else list.push(appData);
-                lsSet('dmzs_apps', list);
-                return true;
+                console.error(err);
+                showToast("រក្សាទុកមិនបានទេ សូមព្យាយាមម្តងទៀត", "error");
+                throw err;
             }
         }
         async function deleteApplicationFromDB(id) {
@@ -1084,9 +1076,9 @@
                 await apiCall('DELETE', '/api/applications/' + encodeURIComponent(id));
                 return true;
             } catch (err) {
-                const list = lsGet('dmzs_apps', []).filter(x => x.id !== id);
-                lsSet('dmzs_apps', list);
-                return true;
+                console.error(err);
+                showToast("លុបមិនបានទេ", "error");
+                throw err;
             }
         }
 
@@ -1095,7 +1087,9 @@
             try {
                 return (await apiCall('GET', '/api/staff')).items || [];
             } catch (err) {
-                return lsGet('dmzs_staff', []);
+                console.error(err);
+                showToast("មិនអាចទាញទិន្ន័យបុគ្គលិកបានទេ", "error");
+                return [];
             }
         }
         async function saveStaffToDB(staffData) {
@@ -1103,11 +1097,9 @@
                 await apiCall('PUT', '/api/staff/' + encodeURIComponent(staffData.id), staffData);
                 return true;
             } catch (err) {
-                const list = lsGet('dmzs_staff', []);
-                const idx = list.findIndex(x => x.id === staffData.id);
-                if (idx >= 0) list[idx] = staffData; else list.push(staffData);
-                lsSet('dmzs_staff', list);
-                return true;
+                console.error(err);
+                showToast("រក្សាទុកមិនបានទេ សូមព្យាយាមម្តងទៀត", "error");
+                throw err;
             }
         }
         async function deleteStaffFromDB(id) {
@@ -1115,9 +1107,9 @@
                 await apiCall('DELETE', '/api/staff/' + encodeURIComponent(id));
                 return true;
             } catch (err) {
-                const list = lsGet('dmzs_staff', []).filter(x => x.id !== id);
-                lsSet('dmzs_staff', list);
-                return true;
+                console.error(err);
+                showToast("លុបមិនបានទេ", "error");
+                throw err;
             }
         }
 
@@ -1125,33 +1117,32 @@
         async function getAllSalaryTiersFromDB() {
             try {
                 const items = (await apiCall('GET', '/api/salary-tiers')).items || [];
-                if (items.length > 0) return items;
-                const localTiers = lsGet('dmzs_salary_tiers_v3', null);
-                return localTiers && localTiers.length > 0 ? localTiers : DEFAULT_SALARY_TIERS;
+                return items.length > 0 ? items : DEFAULT_SALARY_TIERS;
             } catch (err) {
-                const localTiers = lsGet('dmzs_salary_tiers_v3', null);
-                return localTiers && localTiers.length > 0 ? localTiers : DEFAULT_SALARY_TIERS;
+                console.error(err);
+                showToast("មិនអាចទាញទិន្ន័យតំណែង/ប្រាក់ខែបានទេ", "error");
+                return DEFAULT_SALARY_TIERS;
             }
         }
         async function saveSalaryTierToDB(tierData) {
             try {
                 await apiCall('PUT', '/api/salary-tiers/' + encodeURIComponent(tierData.id), tierData);
-            } catch (err) { /* fallback below */ }
-            const current = await getAllSalaryTiersFromDB();
-            const list = [...current];
-            const idx = list.findIndex(x => x.id === tierData.id);
-            if (idx >= 0) list[idx] = tierData; else list.push(tierData);
-            lsSet('dmzs_salary_tiers_v3', list);
-            return true;
+                return true;
+            } catch (err) {
+                console.error(err);
+                showToast("រក្សាទុកមិនបានទេ សូមព្យាយាមម្តងទៀត", "error");
+                throw err;
+            }
         }
         async function deleteSalaryTierFromDB(id) {
             try {
                 await apiCall('DELETE', '/api/salary-tiers/' + encodeURIComponent(id));
-            } catch (err) { /* fallback below */ }
-            const current = await getAllSalaryTiersFromDB();
-            const list = current.filter(x => x.id !== id);
-            lsSet('dmzs_salary_tiers_v3', list);
-            return true;
+                return true;
+            } catch (err) {
+                console.error(err);
+                showToast("លុបមិនបានទេ", "error");
+                throw err;
+            }
         }
 
         // SETTINGS
@@ -1159,7 +1150,9 @@
             try {
                 await apiCall('PUT', '/api/settings/' + encodeURIComponent(key), { value });
             } catch (err) {
-                lsSet('dmzs_setting_' + key, value);
+                console.error(err);
+                showToast("រក្សាទុកការកំណត់មិនបានទេ", "error");
+                throw err;
             }
             if (!settingsCache) settingsCache = {};
             settingsCache[key] = value;
@@ -1168,20 +1161,20 @@
         async function getSettingFromDB(key) {
             if (!settingsCache) {
                 try { settingsCache = (await apiCall('GET', '/api/settings')).settings || {}; }
-                catch (err) { settingsCache = {}; }
+                catch (err) { console.error(err); settingsCache = {}; }
             }
-            return settingsCache[key] ?? lsGet('dmzs_setting_' + key, null);
+            return settingsCache[key] ?? null;
         }
 
         async function verifyAdminPassword(pass) {
             try {
                 const res = await fetch('/api/admin/login', { method: 'POST', headers: { 'x-admin-password': pass } });
-                if (res.ok) return true;
-                if (res.status === 401) return false;
+                return res.ok;
             } catch (err) {
-                return pass === 'admin123' || pass === 'DMZS2026';
+                console.error(err);
+                showToast("មិនអាចភ្ជាប់ទៅ Server បានទេ", "error");
+                return false;
             }
-            return false;
         }
 
         async function migrateLocalDataToServer() {
