@@ -1707,7 +1707,7 @@
                     const list = await getAllStaffFromDB();
                     data = list.find(s => s.id === id);
                 } else {
-                    data = { id: null, name: '', position: 'Website Promoter', salary: 0, badge: 'Active', socialLink: '', notes: '' };
+                    data = { id: null, name: '', position: 'Promoter', salary: 0, badge: 'Active', socialLink: '', notes: '' };
                 }
             } else if (type === 'tier') {
                 if (id) {
@@ -1732,7 +1732,7 @@
         function buildProfileHTML(type, data) {
             if (type === 'staff') {
                 const isNew = !data.id;
-                const positions = ['Website Promoter', 'Team Leader', 'ផ្សេងៗ'];
+                const positions = ['Promoter', 'BA', 'Top Fan'];
                 return `
                     <div class="flex flex-col items-center text-center mb-4">
                         <div class="w-16 h-16 rounded-full bg-gradient-to-tr from-neonBlue to-neonGreen flex items-center justify-center text-xl font-black text-slate-950 shadow-[0_0_20px_rgba(0,240,255,0.4)]">${initials(data.name || '?')}</div>
